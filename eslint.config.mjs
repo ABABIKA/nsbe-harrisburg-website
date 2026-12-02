@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Legacy standalone HTML/Node prototype; the Next.js app lives at the repo root.
+    "HCDD440NSBEWebsite/**",
   ]),
 ]);
 
