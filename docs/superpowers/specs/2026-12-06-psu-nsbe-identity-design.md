@@ -35,7 +35,7 @@ The site should read as both: an NSBE chapter, clearly at Penn State Harrisburg.
 - **B. Keep black, add navy:** closest to today, but still reads mostly NSBE, which is the complaint.
 - **C. Light, like Canvas/LionPATH:** calmest, but loses the NSBE identity.
 
-Hero: Daron picked the **photo-led** hero over the type-led one (mockup `identity-v4.html`, direction 2).
+Hero: Daron picked the **photo-led** hero over the type-led one. Full mockup for review: `/Users/daron/Capstone/mockups/nsbe-psu-redesign-mockup.html` (outside the repo).
 
 ## Design
 
@@ -48,7 +48,7 @@ Grounded in the chapter's own 2026-27 officer graphics: navy/black night photogr
 | Nittany Navy | `#001E44` | header, hero, footer, dashboard sidebar, dark cards |
 | Beaver Blue | `#1E407C` | links, active states, secondary buttons, "next meeting" card |
 | Pugh Blue | `#96BEE6` | small text and labels on navy only |
-| Torch Gold | `#E0B23A` | Torch Tokens (bars, highlights), thin rules, the "at Penn State Harrisburg" lockup on navy. Never as text on white. |
+| Torch Gold | `#E0B23A` | Torch Tokens (bars, highlights), thin rules, the "Penn State Harrisburg Chapter" line on navy. Never as text on white. |
 | NSBE Red | `#C8102E` | Join NSBE button, flame stripe |
 | NSBE Green | `#3F8F4A` | flame stripe only |
 | Paper | `#F5F7FA` | light page background (replaces cream) |
@@ -60,11 +60,11 @@ Grounded in the chapter's own 2026-27 officer graphics: navy/black night photogr
 ### Type
 
 - Keep Barlow Condensed (headlines) and Inter (body).
-- Add Playfair Display italic (via `next/font/google`) for one use only: the "at Penn State Harrisburg" lockup.
+- No new fonts. The chapter line uses Barlow Condensed in gold.
 
 ### Homepage hero
 
-- Left half: white title "National Society of Black Engineers", gold italic "at Penn State Harrisburg" under it, the line "Excellence, ownership, presence. A home for Black engineers and technologists on the Middletown campus.", Join NSBE (red) and View events (outline) buttons.
+- Left half: white title "National Society of Black Engineers", a short gold rule, then "Penn State Harrisburg Chapter" in gold Barlow Condensed (the chapter's own wording from its officer graphics; Daron preferred it over "at Penn State Harrisburg", which read awkwardly), the line "Excellence, ownership, presence. A home for Black engineers and technologists on the Middletown campus.", Join NSBE (red) and View events (outline) buttons.
 - Right half: `public/images/gallery/02-executive-board-steps.jpg` fading into navy, caption **"2026–2027 E-Board"**, meaningful alt text. Swapping to another group photo is a one-line change.
 - On phones the photo sits above or behind the text with a navy overlay so the text stays readable.
 
@@ -80,7 +80,7 @@ Grounded in the chapter's own 2026-27 officer graphics: navy/black night photogr
 
 - Sidebar navy, no dots; current page = white highlight with gold left edge.
 - Dashboard: Torch Tokens tile uses a gold progress bar toward the 10-token conference goal; next-meeting card in Beaver Blue; role badge in a light blue tint.
-- Login/sign-up: black panel becomes navy; four-color stripe becomes the flame stripe.
+- Login/sign-up: black panel becomes navy with the same gold rule and "Penn State Harrisburg Chapter" line; four-color stripe becomes the flame stripe.
 
 ## Left to the builder
 
@@ -91,5 +91,5 @@ Grounded in the chapter's own 2026-27 officer graphics: navy/black night photogr
 ## Calls Daron didn't make (my calls, check while reading)
 
 - Using photo 02 by default (Daron said the other group photo would also work).
-- Keeping Hafsah's fonts and adding only one serif.
+- Keeping Hafsah's fonts with no new typeface.
 - Applying the restyle to login and portal too, not just the homepage, since the complaint covered the dashboard.
