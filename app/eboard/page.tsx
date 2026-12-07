@@ -21,7 +21,7 @@ interface Officer {
 // 2026 to 2027 executive board. To add someone, put an 800 x 1000 photo in
 // public/images/eboard and fill in their entry below.
 const officers: Officer[] = [
-  { title: "President", initials: "VF", name: "Victor Fabuluje", study: null, photo: null, linkedin: "https://www.linkedin.com/in/victorfabuluje/",
+  { title: "President", initials: "VF", name: "Victor Fabuluje", study: "Senior, Computer and Data Science", photo: "victor-fabuluje.jpg", linkedin: "https://www.linkedin.com/in/victorfabuluje/",
     description: "Guides the chapter's vision, leads executive board meetings, and represents the chapter on campus and in NSBE." },
   { title: "Vice President", initials: "VP", name: "Robert “Dapo” Arowojolu", study: "Senior, Mechanical Engineering", photo: "robert-arowojolu.jpg", linkedin: "https://www.linkedin.com/in/robert-arowojolu/",
     description: "Supports chapter strategy, coordinates committees, and keeps track of members' Torch Tokens." },
