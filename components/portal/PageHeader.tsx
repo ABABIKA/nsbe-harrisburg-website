@@ -16,7 +16,7 @@ export default function PageHeader({
     <div className="mb-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-normal text-[color:var(--nsbe-black)] sm:text-4xl">{title}</h1>
+          <h1 className="text-3xl font-normal text-[color:var(--psu-navy)] sm:text-4xl">{title}</h1>
           {subtitle ? (
             <p className="mt-2 max-w-2xl text-[color:var(--ink-muted)]">{subtitle}</p>
           ) : null}

@@ -32,9 +32,9 @@ export default async function TorchTokensPage() {
               aria-valuemin={0}
               aria-valuemax={CONFERENCE_TOKEN_GOAL}
               aria-valuenow={Math.min(user.tokens, CONFERENCE_TOKEN_GOAL)}
-              className="mt-2 h-4 overflow-hidden rounded-full border border-[color:var(--nsbe-black)] bg-white"
+              className="mt-2 h-4 overflow-hidden rounded-full bg-[#e3eefa]"
             >
-              <div className="h-full bg-[color:var(--nsbe-green)]" style={{ width: `${percent}%` }} />
+              <div className="h-full rounded-full bg-[color:var(--torch-gold)]" style={{ width: `${percent}%` }} />
             </div>
             <p className="mt-2 text-sm text-[color:var(--ink-muted)]">
               {remaining === 0

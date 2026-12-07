@@ -48,7 +48,7 @@ export default function PhotoCarousel({ images }: { images: GalleryImage[] }) {
         aria-roledescription="slide"
         aria-label={`Photo ${index + 1} of ${count}`}
         aria-live={autoplay ? "off" : "polite"}
-        className="relative aspect-[16/9] w-full overflow-hidden rounded-[6px] bg-[color:var(--nsbe-black)]"
+        className="relative aspect-[16/9] w-full overflow-hidden rounded-[6px] bg-[color:var(--psu-navy)]"
       >
         <Image
           key={current.src}

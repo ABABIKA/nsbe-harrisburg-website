@@ -42,7 +42,7 @@ export default async function ManageMembersPage({
         <p
           role="status"
           className={`mb-6 rounded-[6px] border-l-4 bg-white px-4 py-3 font-bold ${
-            notice.ok ? "border-[color:var(--nsbe-green)]" : "border-[color:var(--nsbe-red)] text-[#7d2118]"
+            notice.ok ? "border-[color:var(--psu-blue)]" : "border-[color:var(--nsbe-red)] text-[#7d2118]"
           }`}
         >
           {notice.ok ? "" : "Error: "}

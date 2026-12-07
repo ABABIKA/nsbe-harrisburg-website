@@ -19,7 +19,7 @@ export default async function ProfilePage() {
       <PageHeader title="Member Profile" subtitle="Your account details." />
       <section aria-labelledby="details-h" className={`${card} max-w-2xl p-6`}>
         <h2 id="details-h" className="sr-only">Account details</h2>
-        <dl className="divide-y divide-[color:var(--border-light)]/60">
+        <dl className="divide-y divide-[color:var(--line)]">
           {rows.map(([k, v]) => (
             <div key={k} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
               <dt className="text-sm font-bold text-[color:var(--ink-muted)]">{k}</dt>

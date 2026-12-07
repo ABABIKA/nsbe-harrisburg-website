@@ -1,7 +1,7 @@
 import ExternalLink from "../../../components/portal/ExternalLink";
 import PageHeader from "../../../components/portal/PageHeader";
 import SampleNote from "../../../components/portal/SampleNote";
-import { borderColor, card, displayFont } from "../../../components/portal/styles";
+import { card, dateRule, displayFont } from "../../../components/portal/styles";
 import { verifySession } from "../../../lib/auth/dal";
 import { DISCOVER_EAST_URL, portalContent } from "../../../lib/portal/content";
 import { dateParts } from "../../../lib/portal/format";
@@ -17,12 +17,12 @@ export default async function EventsPage() {
         subtitle="Chapter meetings, study sessions, and service events. Attending earns Torch Tokens."
       />
       <ul className="space-y-4">
-        {portalContent.events.map((e, i) => {
+        {portalContent.events.map((e) => {
           const d = dateParts(e.date);
           return (
             <li key={e.id} className={`${card} flex flex-wrap items-center gap-5 p-5`}>
               <div
-                className={`flex h-20 w-20 shrink-0 flex-col items-center justify-center border-2 ${borderColor[i % 3]} text-center leading-none`}
+                className={`flex h-20 w-20 shrink-0 flex-col items-center justify-center border border-[color:var(--line)] ${dateRule} bg-[color:var(--paper)] text-center leading-none text-[color:var(--psu-navy)]`}
               >
                 <span className={`${displayFont} text-3xl`}>{d.day}</span>
                 <span className="mt-1 text-xs font-bold">{d.month}</span>

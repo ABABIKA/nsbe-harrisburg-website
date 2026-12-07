@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateParts, firstName, formatDate, formatTimestamp, initials, roleLabel } from "./format";
+import { dateParts, firstName, formatDate, formatTimestamp, initials, roleLabel, tokensToGoal } from "./format";
 
 describe("initials", () => {
   it("uses first and last name", () => {
@@ -46,5 +46,17 @@ describe("formatTimestamp", () => {
   it("formats a time in milliseconds as a date", () => {
     expect(formatTimestamp(new Date(2026, 10, 18, 15, 30).getTime())).toBe("Nov 18, 2026");
     expect(formatTimestamp(new Date(2026, 0, 1, 0, 5).getTime())).toBe("Jan 1, 2026");
+  });
+});
+
+describe("tokensToGoal", () => {
+  it("says how many more tokens are needed below the goal", () => {
+    expect(tokensToGoal(6, 10)).toBe("4 more to qualify for conferences");
+    expect(tokensToGoal(9, 10)).toBe("1 more to qualify for conferences");
+  });
+
+  it("says the member qualifies at or above the goal", () => {
+    expect(tokensToGoal(10, 10)).toBe("You qualify for conferences");
+    expect(tokensToGoal(12, 10)).toBe("You qualify for conferences");
   });
 });

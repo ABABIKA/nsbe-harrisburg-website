@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageHeader from "../../../components/portal/PageHeader";
-import { card, redLink } from "../../../components/portal/styles";
+import { card, textLink } from "../../../components/portal/styles";
 import { verifySession } from "../../../lib/auth/dal";
 import { searchContent } from "../../../lib/portal/search";
 
@@ -32,7 +32,7 @@ export default async function SearchPage({
             {hits.map((h) => (
               <li key={`${h.section}-${h.id}`} className={`${card} p-4`}>
                 <p className="text-xs font-bold uppercase tracking-wide text-[color:var(--ink-muted)]">{h.section}</p>
-                <Link href={h.href} className={`${redLink} text-lg`}>{h.title}</Link>
+                <Link href={h.href} className={`${textLink} text-lg`}>{h.title}</Link>
                 <p className="text-sm text-[color:var(--ink-muted)]">{h.summary}</p>
               </li>
             ))}
