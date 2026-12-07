@@ -96,6 +96,23 @@ button { font: inherit; }
 .public-section .chapter-photos { margin-bottom: 2.5rem; }
 .public-section__lede { color: var(--ink-muted); font-size: 1.1rem; }
 @media (max-width: 53.125rem) { .chapter-photos { grid-template-columns: 1fr 1fr; } }
+/* About page photos. */
+.about-vision, .about-join { align-items: center; }
+.public-section--dark .public-section__grid p:not(.public-eyebrow) { color: #c9d6ea; }
+.about-figure { position: relative; aspect-ratio: 3 / 2; margin: 0; overflow: hidden; border-radius: 10px; background: var(--psu-navy); }
+.about-figure img { object-fit: cover; }
+.about-figure figcaption { position: absolute; inset: auto 0 0; padding: 2.5rem 1rem .85rem; background: linear-gradient(0deg, rgb(0 30 68 / 88%), rgb(0 30 68 / 0%)); color: white; font-size: .95rem; font-weight: 700; }
+.about-figure--tall { aspect-ratio: 4 / 5; max-width: 26rem; margin-top: 2rem; }
+.public-section .public-section__grid .about-mission { color: var(--psu-navy); font-family: var(--font-barlow-condensed), Impact, sans-serif; font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 800; line-height: 1.15; }
+.value-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.value-card { grid-column: span 2; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.value-card:nth-child(4), .value-card:nth-child(5) { grid-column: span 3; }
+.value-card__photo { position: relative; aspect-ratio: 16 / 10; background: var(--psu-navy); }
+.value-card__photo img { object-fit: cover; object-position: center 30%; }
+.value-card:nth-child(n+4) .value-card__photo { aspect-ratio: 16 / 8; }
+.value-card h3 { margin: 1.1rem 1.25rem 0; color: var(--psu-navy); font-family: var(--font-barlow-condensed), Impact, sans-serif; font-size: 1.75rem; text-transform: uppercase; }
+.value-card p { margin: .4rem 1.25rem 1.25rem; color: var(--ink-muted); line-height: 1.55; }
+@media (max-width: 56.25rem) { .value-cards { grid-template-columns: 1fr; } .value-card, .value-card:nth-child(4), .value-card:nth-child(5) { grid-column: auto; } .about-figure--tall { max-width: none; aspect-ratio: 3 / 2; } }
 @keyframes up-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 .about { background: white; }
