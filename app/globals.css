@@ -1,23 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  /* Figma-generated NSBE colors are provisional and need final confirmation with NSBE. */
-  --nsbe-black: #0a0a0a;
-  --nsbe-cream: #f1ede1;
+  /* NSBE + Penn State palette. Source of truth and contrast tests: lib/design/palette.ts.
+     Penn State navy and blue do the structural work; NSBE red, gold and green are accents. */
   --nsbe-red: #c8102e;
   --nsbe-green: #3f8f4a;
-  --nsbe-yellow: #f4ec25;
-  --nsbe-focus: #2b74c8;
-  --ink-muted: #4a5a70;
-  --border-light: #aaa398;
-
-  /* NSBE + Penn State palette (mirrors lib/design/palette.ts). */
   --psu-navy: #001e44;
   --psu-blue: #1e407c;
   --psu-pugh: #96bee6;
   --torch-gold: #e0b23a;
   --paper: #f5f7fa;
   --ink: #0d1b2e;
+  --ink-muted: #4a5a70;
   --line: #d8dfea;
   --focus-light: #1e407c;
   --focus-dark: #96bee6;
