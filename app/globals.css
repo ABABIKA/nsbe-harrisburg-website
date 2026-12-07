@@ -31,7 +31,7 @@ body { margin: 0; background: var(--psu-navy); color: var(--ink); font-family: v
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 :where(a, button, input):focus-visible { outline: 3px solid var(--focus-light); outline-offset: 3px; }
-.on-dark :focus-visible, .site-header :focus-visible, .site-header a:focus-visible { outline-color: var(--focus-dark); }
+.on-dark :focus-visible, .site-header :focus-visible, .site-header a:focus-visible, .public-back:focus-visible, .public-page__hero :focus-visible, .involved__content :focus-visible, .public-section--dark :focus-visible, .officer-cta :focus-visible { outline-color: var(--focus-dark); }
 .site-shell { min-height: 100vh; }
 .container { width: min(100% - 3rem, 72rem); margin-inline: auto; }
 .section-pad { padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5.5vw, 5.5rem); }

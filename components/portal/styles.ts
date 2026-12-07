@@ -25,6 +25,6 @@ export const textLink =
 // Gold top rule on event date boxes (replaces the rotating NSBE colors).
 export const dateRule = "border-t-4 border-[color:var(--torch-gold)]";
 
-export const inputClass = `block w-full rounded-[6px] border border-[#9aa8bd] bg-white px-3 py-2 text-base text-[color:var(--ink)] ${focus}`;
+export const inputClass = `block w-full rounded-[6px] border border-[color:var(--ink-muted)] bg-white px-3 py-2 text-base text-[color:var(--ink)] ${focus}`;
 
 export const focusRing = focus;

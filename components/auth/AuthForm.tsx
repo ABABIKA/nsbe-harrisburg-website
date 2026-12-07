@@ -16,7 +16,7 @@ type Props = {
 };
 
 const field =
-  "mt-1.5 block w-full rounded-[6px] border border-[#9aa8bd] bg-white px-3.5 py-3 text-base text-[color:var(--ink)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)] aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#9a2b1f]";
+  "mt-1.5 block w-full rounded-[6px] border border-[color:var(--ink-muted)] bg-white px-3.5 py-3 text-base text-[color:var(--ink)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)] aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#9a2b1f]";
 
 function Errors({ id, items }: { id: string; items?: string[] }) {
   if (!items?.length) return null;
