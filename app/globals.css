@@ -4,12 +4,23 @@
   /* Figma-generated NSBE colors are provisional and need final confirmation with NSBE. */
   --nsbe-black: #0a0a0a;
   --nsbe-cream: #f1ede1;
-  --nsbe-red: #d53636;
-  --nsbe-green: #59b957;
+  --nsbe-red: #c8102e;
+  --nsbe-green: #3f8f4a;
   --nsbe-yellow: #f4ec25;
   --nsbe-focus: #2b74c8;
-  --ink-muted: #58554d;
+  --ink-muted: #4a5a70;
   --border-light: #aaa398;
+
+  /* NSBE + Penn State palette (mirrors lib/design/palette.ts). */
+  --psu-navy: #001e44;
+  --psu-blue: #1e407c;
+  --psu-pugh: #96bee6;
+  --torch-gold: #e0b23a;
+  --paper: #f5f7fa;
+  --ink: #0d1b2e;
+  --line: #d8dfea;
+  --focus-light: #1e407c;
+  --focus-dark: #96bee6;
 }
 
 @theme inline {
@@ -25,7 +36,8 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--nsbe-black); color: var(--nsbe-black); font-family: var(--font-inter), Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
-:where(a, button, input):focus-visible { outline: 3px solid var(--nsbe-focus); outline-offset: 3px; }
+:where(a, button, input):focus-visible { outline: 3px solid var(--focus-light); outline-offset: 3px; }
+.on-dark :focus-visible, .site-header :focus-visible, .site-header a:focus-visible { outline-color: var(--focus-dark); }
 .site-shell { min-height: 100vh; }
 .container { width: min(100% - 3rem, 72rem); margin-inline: auto; }
 .section-pad { padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5.5vw, 5.5rem); }
