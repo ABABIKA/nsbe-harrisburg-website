@@ -8,7 +8,7 @@ export default function PublicWebsiteLink({ className }: { className?: string })
       href="/"
       className={
         className ??
-        "rounded-[8px] border border-[color:var(--nsbe-black)] bg-white px-4 py-2.5 text-sm font-bold text-[color:var(--nsbe-black)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--nsbe-focus)]"
+        "rounded-[8px] border border-[color:var(--psu-navy)] bg-white px-4 py-2.5 text-sm font-bold text-[color:var(--psu-navy)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)]"
       }
     >
       Public Website

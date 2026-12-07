@@ -19,7 +19,6 @@ export default async function LoginPage({
     <AuthShell
       eyebrow="Member login"
       lines={["Welcome", "back."]}
-      accent="red"
       intro="Sign in to see your dashboard, Torch Tokens, and member events."
     >
       <AuthForm mode="login" next={safeNext} />

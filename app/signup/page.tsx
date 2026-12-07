@@ -19,7 +19,6 @@ export default async function SignupPage({
     <AuthShell
       eyebrow="Create an account"
       lines={["Find your", "place."]}
-      accent="green"
       intro="Your account starts with 0 Torch Tokens. After you sign up, let the vice president know so your tokens can be added."
     >
       <AuthForm
