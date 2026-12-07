@@ -1,6 +1,28 @@
 import Image from "next/image";
 import { Button } from "./Button";
 
+const DISCOVER_EAST = "https://psuharrisburg.campuslabs.com/engage/organization/national-society-of-black-engineers";
+
+// Photo-led hero: the chapter name on navy beside the executive board photo.
+// To use a different photo, change HERO_PHOTO (keep it in public/images/gallery).
+const HERO_PHOTO = "/images/gallery/02-executive-board-steps.jpg";
+
 export function Hero() {
-  return <section className="hero" id="top" aria-labelledby="hero-title"><Image className="hero__image" src="/images/nsbe-pennstatehbg-logo-transparent.png" alt="" width={1254} height={1254} priority /><div className="hero__shade" /><div className="hero__tags hero-enter"><span>NSBE Penn State Harrisburg</span><b>Student Chapter</b></div><p className="hero__motto hero-enter">&ldquo;Empowering Black<br />Engineers to Excel&rdquo;</p><h1 className="hero__title hero-enter" id="hero-title"><span><i>National</i></span><span><em>Society</em></span><span><b>Black</b></span><span>Engineers</span></h1><div className="hero__actions hero-enter"><Button href="https://psuharrisburg.campuslabs.com/engage/organization/national-society-of-black-engineers" target="_blank" rel="noreferrer">Join NSBE <span aria-hidden="true">&#8599;</span></Button><Button variant="outline" href="/events">View Events <span aria-hidden="true">&#8599;</span></Button></div><div className="hero__side" aria-hidden="true"><span />NSBE<span /></div></section>;
+  return <section className="hero" id="top" aria-labelledby="hero-title">
+    <div className="hero__copy on-dark">
+      <p className="hero__badge">NSBE at Penn State Harrisburg</p>
+      <h1 className="hero__title" id="hero-title">National Society<br />of Black Engineers</h1>
+      <span className="hero__rule" aria-hidden="true" />
+      <p className="hero__chapter">Penn State Harrisburg Chapter</p>
+      <p className="hero__lede">Excellence, ownership, presence. A home for Black engineers and technologists on the Middletown campus.</p>
+      <div className="hero__actions">
+        <Button href={DISCOVER_EAST} target="_blank" rel="noreferrer">Join NSBE <span aria-hidden="true">&#8599;</span><span className="sr-only"> (opens in a new tab)</span></Button>
+        <Button variant="outline" href="/events">View events</Button>
+      </div>
+    </div>
+    <figure className="hero__photo">
+      <Image src={HERO_PHOTO} alt="The 2026 to 2027 executive board standing on stone steps at night in matching black NSBE quarter-zips" fill fetchPriority="high" loading="eager" sizes="(max-width: 53.125rem) 100vw, 50vw" />
+      <figcaption>2026&ndash;2027 E-Board</figcaption>
+    </figure>
+  </section>;
 }

@@ -13,7 +13,7 @@ import {
 } from "../../../lib/portal/content";
 import { dateParts, firstName, formatDate, formatTimestamp, roleLabel } from "../../../lib/portal/format";
 
-export const metadata = { title: "Dashboard | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Dashboard | NSBE at Penn State Harrisburg" };
 
 export default async function DashboardPage() {
   const user = await verifySession();

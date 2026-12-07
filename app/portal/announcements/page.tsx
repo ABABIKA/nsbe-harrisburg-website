@@ -6,7 +6,7 @@ import { getStore } from "../../../lib/db";
 import { formatTimestamp, roleLabel } from "../../../lib/portal/format";
 import { deleteAction, pinAction, postAction } from "./actions";
 
-export const metadata = { title: "Announcements | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Announcements | NSBE at Penn State Harrisburg" };
 
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
   posted: { ok: true, text: "Announcement posted." },

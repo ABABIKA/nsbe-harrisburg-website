@@ -8,7 +8,7 @@ import { verifySession } from "../../../lib/auth/dal";
 import { SOCIAL_LINKS } from "../../../lib/portal/content";
 import { listGalleryImages } from "../../../lib/portal/gallery";
 
-export const metadata = { title: "About NSBE | NSBE Penn State Harrisburg" };
+export const metadata = { title: "About NSBE | NSBE at Penn State Harrisburg" };
 
 export default async function AboutPage() {
   await verifySession();
@@ -20,7 +20,7 @@ export default async function AboutPage() {
       <section aria-labelledby="chapter-h" className={`${card} flex flex-wrap items-center gap-6 p-6`}>
         <Image
           src="/images/nsbe-pennstatehbg-logo.jpeg"
-          alt="NSBE Penn State Harrisburg chapter logo"
+          alt="NSBE at Penn State Harrisburg chapter logo"
           width={120}
           height={120}
           className="h-28 w-28 rounded-full"

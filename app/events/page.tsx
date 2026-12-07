@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PublicPage } from "@/components/PublicPage";
 
-export const metadata = { title: "Events | NSBE Penn State Harrisburg", description: "Find upcoming NSBE Penn State Harrisburg meetings, programs, and events." };
+export const metadata = { title: "Events | NSBE at Penn State Harrisburg", description: "Find upcoming NSBE at Penn State Harrisburg meetings, programs, and events." };
 
 export default function EventsPage() {
   return <PublicPage><article className="public-page">

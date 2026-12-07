@@ -5,7 +5,7 @@ import { card } from "../../../components/portal/styles";
 import { verifySession } from "../../../lib/auth/dal";
 import { portalContent } from "../../../lib/portal/content";
 
-export const metadata = { title: "Resources | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Resources | NSBE at Penn State Harrisburg" };
 
 export default async function ResourcesPage() {
   await verifySession();

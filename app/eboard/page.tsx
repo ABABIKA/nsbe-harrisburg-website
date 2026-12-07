@@ -3,8 +3,8 @@ import Link from "next/link";
 import { PublicPage } from "@/components/PublicPage";
 
 export const metadata = {
-  title: "Officer Board | NSBE Penn State Harrisburg",
-  description: "Meet the 2026 to 2027 executive board of NSBE Penn State Harrisburg.",
+  title: "Officer Board | NSBE at Penn State Harrisburg",
+  description: "Meet the 2026 to 2027 executive board of NSBE at Penn State Harrisburg.",
 };
 
 interface Officer {
@@ -40,15 +40,15 @@ const officers: Officer[] = [
   { title: "Torch Chair", initials: "TC", name: "Danae Martin", study: "Senior, English", photo: "danae-martin.jpg", linkedin: "https://www.linkedin.com/in/danae-martin-30816934b/",
     description: "Leads the Torch program and helps members stay engaged and earn recognition." },
   { title: "Social Media Manager", initials: "SM", name: null, study: null, photo: null, linkedin: null,
-    description: "Runs the chapter's social media and shows what NSBE Penn State Harrisburg is up to." },
+    description: "Runs the chapter's social media and shows what NSBE at Penn State Harrisburg is up to." },
 ];
 
 export default function EboardPage() {
   return <PublicPage><article className="public-page officer-board">
     <header className="public-page__hero officer-board__hero"><p className="section-kicker"><span>04</span> Officer Board</p><h1>Meet the student<br /><em>leaders.</em></h1><p className="public-page__intro">Our officer board organizes chapter programming, supports members, and advances the NSBE mission at Penn State Harrisburg.</p></header>
     <section className="public-section public-section--cream">
-      <div className="officer-heading"><div><p className="public-eyebrow">2026 to 2027</p><h2>Chapter<br />leadership.</h2></div><p>The executive board for the 2026 to 2027 school year. No personal contact information is displayed.</p></div>
-      <figure className="officer-team"><Image src="/images/gallery/01-executive-board-2026.jpg" alt="The 2026 to 2027 executive board posed together on a stone staircase at night, wearing black NSBE quarter-zips" width={1179} height={1571} sizes="(max-width: 900px) 100vw, 40rem" /></figure>
+      <div className="officer-heading"><div><p className="public-eyebrow">2026 to 2027</p><h2>Chapter<br />leadership.</h2><p>The executive board for the 2026 to 2027 school year. No personal contact information is displayed.</p></div>
+      <figure className="officer-team"><Image src="/images/gallery/01-executive-board-2026.jpg" alt="The 2026 to 2027 executive board posed together on a stone staircase at night, wearing black NSBE quarter-zips" width={1179} height={1571} sizes="(max-width: 900px) 100vw, 36rem" /></figure></div>
       <div className="officer-grid">{officers.map((o, i) => <article className="officer-card" key={`${o.title}-${i}`}>
         {o.photo && o.name
           ? <Image className="officer-card__photo" src={`/images/eboard/${o.photo}`} alt={`${o.name}, ${o.title}`} width={800} height={1000} sizes="(max-width: 900px) 100vw, 33vw" />

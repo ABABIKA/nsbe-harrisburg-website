@@ -4,7 +4,7 @@ import AuthShell from "../../components/auth/AuthShell";
 import { getCurrentUser } from "../../lib/auth/dal";
 import { DEFAULT_AFTER_LOGIN, safeNextPath } from "../../lib/auth/redirect";
 
-export const metadata = { title: "Create Account | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Create Account | NSBE at Penn State Harrisburg" };
 
 export default async function SignupPage({
   searchParams,

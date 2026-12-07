@@ -4,7 +4,7 @@ import { card, redLink } from "../../../components/portal/styles";
 import { verifySession } from "../../../lib/auth/dal";
 import { searchContent } from "../../../lib/portal/search";
 
-export const metadata = { title: "Search | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Search | NSBE at Penn State Harrisburg" };
 
 export default async function SearchPage({
   searchParams,

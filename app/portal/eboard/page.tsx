@@ -7,7 +7,7 @@ import { getStore } from "../../../lib/db";
 import { EBOARD_MEETING } from "../../../lib/portal/content";
 import { roleLabel } from "../../../lib/portal/format";
 
-export const metadata = { title: "E-Board Meetings | NSBE Penn State Harrisburg" };
+export const metadata = { title: "E-Board Meetings | NSBE at Penn State Harrisburg" };
 
 // Officers and admins only. requireRole sends everyone else to the dashboard.
 export default async function EboardPage() {

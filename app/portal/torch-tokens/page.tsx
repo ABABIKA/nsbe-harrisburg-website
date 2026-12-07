@@ -3,7 +3,7 @@ import { card } from "../../../components/portal/styles";
 import { verifySession } from "../../../lib/auth/dal";
 import { CONFERENCE_TOKEN_GOAL } from "../../../lib/portal/content";
 
-export const metadata = { title: "Torch Tokens | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Torch Tokens | NSBE at Penn State Harrisburg" };
 
 export default async function TorchTokensPage() {
   const user = await verifySession();

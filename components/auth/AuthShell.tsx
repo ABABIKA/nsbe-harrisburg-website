@@ -42,14 +42,14 @@ export default function AuthShell({
           <div className="flex items-center gap-4">
             <Image
               src="/images/nsbe-pennstatehbg-logo.jpeg"
-              alt="NSBE Penn State Harrisburg chapter logo"
+              alt="NSBE at Penn State Harrisburg chapter logo"
               width={72}
               height={72}
               priority
               className="h-16 w-16 rounded-full sm:h-[72px] sm:w-[72px]"
             />
             <p className="text-sm font-bold tracking-wide text-white/90">
-              NSBE Penn State Harrisburg
+              NSBE at Penn State Harrisburg
             </p>
           </div>
           <h1

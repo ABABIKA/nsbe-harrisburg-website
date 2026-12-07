@@ -3,7 +3,7 @@ import { card } from "../../../components/portal/styles";
 import { verifySession } from "../../../lib/auth/dal";
 import { roleLabel } from "../../../lib/portal/format";
 
-export const metadata = { title: "Member Profile | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Member Profile | NSBE at Penn State Harrisburg" };
 
 export default async function ProfilePage() {
   const user = await verifySession();

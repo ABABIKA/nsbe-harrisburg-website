@@ -6,7 +6,7 @@ import { verifySession } from "../../../lib/auth/dal";
 import { DISCOVER_EAST_URL, portalContent } from "../../../lib/portal/content";
 import { dateParts } from "../../../lib/portal/format";
 
-export const metadata = { title: "Events | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Events | NSBE at Penn State Harrisburg" };
 
 export default async function EventsPage() {
   await verifySession();

@@ -5,7 +5,7 @@ import { getStore } from "../../../../lib/db";
 import { roleLabel } from "../../../../lib/portal/format";
 import { saveRole, saveTitle, saveTokens } from "./actions";
 
-export const metadata = { title: "Manage Members | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Manage Members | NSBE at Penn State Harrisburg" };
 
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
   tokens_saved: { ok: true, text: "Torch Tokens saved." },

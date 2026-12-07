@@ -4,7 +4,7 @@ import AuthShell from "../../components/auth/AuthShell";
 import { getCurrentUser } from "../../lib/auth/dal";
 import { safeNextPath } from "../../lib/auth/redirect";
 
-export const metadata = { title: "Member Login | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Member Login | NSBE at Penn State Harrisburg" };
 
 export default async function LoginPage({
   searchParams,
