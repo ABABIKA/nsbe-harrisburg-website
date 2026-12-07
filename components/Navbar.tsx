@@ -8,7 +8,7 @@ const LINKS = [
   { href: "/about", label: "About Our Chapter" },
   { href: "/events", label: "Events" },
   { href: "/eboard", label: "Officer Board" },
-  { href: "/resources", label: "Learn More" },
+  { href: "/resources", label: "Get Involved" },
 ];
 
 // Every page link is always visible: no menu button to open first.
