@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
+import { ChapterPhotos } from "@/components/ChapterPhotos";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 
@@ -16,6 +17,7 @@ export default function Home() {
           <Link className="button button-dark" href="/about">About our chapter <span aria-hidden="true">&#8599;</span></Link>
         </div>
       </div>
+      <ChapterPhotos />
     </section>
     <section className="involved" id="events">
       <div className="next-up section-pad"><p className="section-kicker">Next up</p><h2>Make space<br />to connect.</h2><p className="event-placeholder">Meetings, workshops, and service events, posted on Discover East.</p><Link className="button button-dark" href="/events">View events <span aria-hidden="true">&#8599;</span></Link></div>
