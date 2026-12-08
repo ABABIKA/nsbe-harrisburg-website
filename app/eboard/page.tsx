@@ -27,7 +27,7 @@ const officers: Officer[] = [
     description: "Supports chapter strategy, coordinates committees, and keeps track of members' Torch Tokens." },
   { title: "Secretary", initials: "S", name: "Daron Nyarko", study: "Senior, Information Sciences and Technology", photo: "daron-nyarko.jpg", linkedin: "https://www.linkedin.com/in/daron-nyarko/",
     description: "Keeps chapter records and meeting notes, and makes sure members get clear announcements." },
-  { title: "Treasurer", initials: "T", name: null, study: null, photo: null, linkedin: null,
+  { title: "Treasurer", initials: "AM", name: "Anta Mbaye", study: null, photo: null, linkedin: null,
     description: "Oversees chapter funds, budgets, and reimbursements for programs and events." },
   { title: "Senator", initials: "SN", name: "Kayla Perez", study: "Junior, Enterprise Technology Integration", photo: "kayla-perez.jpg", linkedin: "https://www.linkedin.com/in/kp-psu/",
     description: "Represents the chapter in student government and brings campus updates back to members." },
@@ -39,8 +39,6 @@ const officers: Officer[] = [
     description: "Plans and runs chapter events, from professional development to community service." },
   { title: "Torch Chair", initials: "TC", name: "Danae Martin", study: "Senior, English", photo: "danae-martin.jpg", linkedin: "https://www.linkedin.com/in/danae-martin-30816934b/",
     description: "Leads the Torch program and helps members stay engaged and earn recognition." },
-  { title: "Social Media Manager", initials: "SM", name: null, study: null, photo: null, linkedin: null,
-    description: "Runs the chapter's social media and shows what NSBE at Penn State Harrisburg is up to." },
 ];
 
 export default function EboardPage() {
