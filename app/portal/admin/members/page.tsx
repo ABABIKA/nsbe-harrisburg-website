@@ -50,6 +50,10 @@ export default async function ManageMembersPage({
         </p>
       )}
 
+      <p className="mb-6">
+        <a href="/portal/admin/import" className={darkButton}>Import check-ins from an event</a>
+      </p>
+
       <form method="get" role="search" className="mb-6 flex max-w-xl flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1">
           <label htmlFor="member-q" className="text-sm font-bold">Find a member by name or email</label>

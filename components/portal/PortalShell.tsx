@@ -57,6 +57,9 @@ export default function PortalShell({ user, children }: { user: User; children: 
       group: can(user.role, "view_eboard") ? undefined : "Officers",
     });
   }
+  if (can(user.role, "import_attendance")) {
+    items.push({ href: "/portal/admin/import", label: "Import Check-ins" });
+  }
   const label = roleLabel(user.role, user.title);
 
   return (

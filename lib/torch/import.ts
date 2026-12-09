@@ -2,9 +2,9 @@ import { can } from "../auth/roles";
 import type { ImportSummary, Store, User } from "../db/types";
 import { eventKey, isEmail, MAX_ROWS, readCheckins } from "./checkins";
 
-// Balances already include events counted by hand before this shipped.
-export const IMPORT_START_DATE = "2026-12-09"; // update to the ship date when merged
-export const SAVED_CHECKIN_DAYS = 365;
+import { IMPORT_START_DATE, SAVED_CHECKIN_DAYS } from "./rules";
+
+export { IMPORT_START_DATE, SAVED_CHECKIN_DAYS };
 const DAY_MS = 86400000;
 const MAX_NAME = 100;
 
