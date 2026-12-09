@@ -115,6 +115,8 @@ export interface Store {
   findUserByAnyEmail(email: string): Promise<UserRecord | null>;
   addUserEmail(userId: number, email: string): Promise<void>;
   countedEmails(eventKey: string, eventDate: string, emails: string[]): Promise<Set<string>>;
+  // Members already credited for this event, under any of their emails.
+  creditedUserIds(eventKey: string, eventDate: string): Promise<Set<number>>;
   importsOnDate(eventDate: string): Promise<{ id: number; eventName: string; emails: string[] }[]>;
   // One transaction: saves the rows and adds tokensEach to every credited member.
   applyImport(input: NewImport): Promise<ImportSummary>;

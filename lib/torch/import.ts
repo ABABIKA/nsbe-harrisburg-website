@@ -80,13 +80,20 @@ function checkEvent(e: EventInput): ValidEvent | ImportError {
 async function classify(store: Store, event: ValidEvent, rows: { email: string; name: string }[]) {
   const key = eventKey(event.eventName);
   const counted = await store.countedEmails(key, event.eventDate, rows.map((r) => r.email));
+  // A member counts once per event, whichever of their emails shows up.
+  const creditedMembers = await store.creditedUserIds(key, event.eventDate);
   const out: (PreviewRow & { userId: number | null })[] = [];
   for (const r of rows) {
     const member = await store.findUserByAnyEmail(r.email);
-    const status: RowStatus = counted.has(r.email) ? "already_counted" : member ? "credit" : "no_account";
+    let status: RowStatus;
+    if (counted.has(r.email) || (member && creditedMembers.has(member.id))) status = "already_counted";
+    else if (member) {
+      status = "credit";
+      creditedMembers.add(member.id);
+    } else status = "no_account";
     out.push({ ...r, status, memberName: member?.name ?? null, userId: member?.id ?? null });
   }
-  return { key, rows: out };
+  return { key, rows: out, creditedMembers };
 }
 
 export async function previewImport(
@@ -159,7 +166,7 @@ export async function confirmImport(
   const clean = cleanRows(rows);
   if (clean === "too_many_rows") return { ok: false, error: clean };
 
-  const { key, rows: classified } = await classify(store, event, clean);
+  const { key, rows: classified, creditedMembers } = await classify(store, event, clean);
   const linkErrors: string[] = [];
   const toSave: { email: string; name: string; userId: number | null }[] = [];
   for (const r of classified) {
@@ -171,7 +178,12 @@ export async function confirmImport(
       try {
         if (!member) throw new Error("no member");
         await store.addUserEmail(member.id, r.email);
-        userId = member.id;
+        // Linked to someone already credited for this event: remember the
+        // email, but don't credit them twice.
+        if (!creditedMembers.has(member.id)) {
+          userId = member.id;
+          creditedMembers.add(member.id);
+        }
       } catch {
         linkErrors.push(r.email);
       }

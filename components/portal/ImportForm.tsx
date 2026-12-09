@@ -20,11 +20,18 @@ const td = "px-3 py-2 text-sm align-top";
 export default function ImportForm({ members }: { members: Member[] }) {
   const [state, action, pending] = useActionState<ImportState, FormData>(importAction, { stage: "form" });
   const message = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
 
   // Move focus to the new screen's heading or message so keyboard and
   // screen reader users know the step changed.
   useEffect(() => {
-    message.current?.focus();
+    // Leave focus alone on first load; after that, every step change moves it.
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    (message.current ?? heading.current)?.focus();
   }, [state]);
 
   if (state.stage === "done") {
@@ -60,14 +67,13 @@ export default function ImportForm({ members }: { members: Member[] }) {
             {counts.already_counted} already counted.
             {skipped > 0 ? ` ${skipped} ${skipped === 1 ? "row" : "rows"} had no valid email and will be skipped.` : ""}
           </p>
+          {similar && (
+            <p className="mt-3 rounded-[6px] border-l-4 border-[color:var(--nsbe-red)] bg-white px-4 py-3 font-bold text-[#7d2118]">
+              Warning: {similar.overlap}% of these people were already imported for &ldquo;{similar.eventName}&rdquo; on
+              the same date. If it&apos;s the same event, cancel to avoid counting twice.
+            </p>
+          )}
         </div>
-        {similar && (
-          <p className="mt-3 rounded-[6px] border-l-4 border-[color:var(--nsbe-red)] bg-white px-4 py-3 font-bold text-[#7d2118]">
-            Warning: {similar.overlap}% of these people were already imported for &ldquo;{similar.eventName}&rdquo; on
-            the same date. If it&apos;s the same event, cancel to avoid counting twice.
-          </p>
-        )}
-
         <form action={action} className="mt-4">
           <input type="hidden" name="step" value="confirm" />
           <input type="hidden" name="eventName" value={event.eventName} />
@@ -135,7 +141,9 @@ export default function ImportForm({ members }: { members: Member[] }) {
   const v = state.values;
   return (
     <section aria-labelledby="upload-h" className={`${card} p-5`}>
-      <h2 id="upload-h" className="text-lg font-bold">Upload a check-in list</h2>
+      <h2 id="upload-h" ref={state.error ? undefined : heading} tabIndex={-1} className="text-lg font-bold">
+        Upload a check-in list
+      </h2>
       <p className="mt-1 text-sm text-[color:var(--ink-muted)]">
         A CSV file with an Email column, like the attendance download from Discover East. Nothing changes until you
         confirm.

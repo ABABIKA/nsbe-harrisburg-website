@@ -87,6 +87,12 @@ describe("attendance store", () => {
     await expect(store.addUserEmail(b.id, "a.personal@gmail.com")).rejects.toBeInstanceOf(EmailTakenError);
   });
 
+  it("createUser refuses an email already linked to another member", async () => {
+    const a = await make("a@psu.edu");
+    await store.addUserEmail(a.id, "linked@psu.edu");
+    await expect(make("Linked@psu.edu")).rejects.toBeInstanceOf(EmailTakenError);
+  });
+
   it("creditSavedCheckins credits saved rows once", async () => {
     const a = await make("a@psu.edu");
     await store.applyImport(imp({ importedBy: a.id, tokensEach: 3, rows: [{ email: "new@psu.edu", name: "N", userId: null }] }));

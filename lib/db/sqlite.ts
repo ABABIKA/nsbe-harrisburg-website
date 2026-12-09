@@ -161,6 +161,9 @@ export class SqliteStore implements Store {
   }
 
   async createUser(input: NewUser): Promise<UserRecord> {
+    // An email an admin linked to a member belongs to that member.
+    const linked = this.db.prepare("SELECT 1 FROM user_emails WHERE email = ?").get(clean(input.email));
+    if (linked !== undefined) throw new EmailTakenError();
     try {
       const result = this.db
         .prepare(
@@ -330,6 +333,15 @@ export class SqliteStore implements Store {
       "SELECT 1 FROM attendance WHERE event_key = ? AND event_date = ? AND email = ?",
     );
     return new Set(emails.filter((e) => stmt.get(eventKey, eventDate, clean(e)) !== undefined));
+  }
+
+  async creditedUserIds(eventKey: string, eventDate: string): Promise<Set<number>> {
+    const rows = this.db
+      .prepare(
+        "SELECT DISTINCT credited_user_id AS id FROM attendance WHERE event_key = ? AND event_date = ? AND credited_user_id IS NOT NULL",
+      )
+      .all(eventKey, eventDate) as unknown as { id: number }[];
+    return new Set(rows.map((r) => r.id));
   }
 
   async importsOnDate(eventDate: string): Promise<{ id: number; eventName: string; emails: string[] }[]> {

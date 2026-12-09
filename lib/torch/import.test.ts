@@ -144,6 +144,29 @@ describe("confirm", () => {
   });
 });
 
+describe("one member under two emails", () => {
+  it("credits a member once per event even with two emails, and undo takes it all back", async () => {
+    const a = await make("a@psu.edu");
+    await store.addUserEmail(a.id, "a.personal@gmail.com");
+    const p = await previewImport(store, admin, ev(), csv(a.email, "a.personal@gmail.com"));
+    expect(p.ok && p.rows.map((r) => r.status)).toEqual(["credit", "already_counted"]);
+    const r = await confirmImport(store, admin, ev({ tokensEach: "2" }), [{ email: a.email, name: "A" }, { email: "a.personal@gmail.com", name: "A" }], {}, 1);
+    expect(await tokensOf(a.id)).toBe(2);
+    // A later import of the same event under the other email does not credit again.
+    await confirmImport(store, admin, ev({ tokensEach: "2", eventName: "gbm!" }), [{ email: "a.personal@gmail.com", name: "A" }], {}, 2);
+    expect(await tokensOf(a.id)).toBe(2);
+    if (!r.ok) throw new Error(r.error);
+    await undoAttendanceImport(store, admin, r.summary.id, 3);
+    expect(await tokensOf(a.id)).toBe(0);
+  });
+
+  it("does not credit a member twice when a manual link points at someone already in the file", async () => {
+    const a = await make("a@psu.edu");
+    await confirmImport(store, admin, ev(), [{ email: a.email, name: "A" }, { email: "new@psu.edu", name: "N" }], { "new@psu.edu": a.id }, 1);
+    expect(await tokensOf(a.id)).toBe(1);
+  });
+});
+
 describe("undo", () => {
   it("returns tokens and reports not_found for a bad id", async () => {
     const a = await make("a@psu.edu");
