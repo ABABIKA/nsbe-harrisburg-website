@@ -26,7 +26,7 @@ function toUser(record: UserRecord): User {
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
-function validEmail(email: string): boolean {
+export function validEmail(email: string): boolean {
   if (email.length > 254) return false;
   const parts = email.split("@");
   if (parts.length !== 2) return false;
