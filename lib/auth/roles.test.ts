@@ -40,3 +40,11 @@ describe("roles", () => {
     }
   });
 });
+
+describe("import_attendance", () => {
+  it("only admins can import attendance", () => {
+    expect(can("member", "import_attendance")).toBe(false);
+    expect(can("officer", "import_attendance")).toBe(false);
+    expect(can("admin", "import_attendance")).toBe(true);
+  });
+});

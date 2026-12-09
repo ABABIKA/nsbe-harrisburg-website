@@ -7,7 +7,8 @@ export type Permission =
   | "view_eboard"
   | "post_announcements"
   | "pin_announcements"
-  | "delete_any_announcement";
+  | "delete_any_announcement"
+  | "import_attendance";
 
 const ROLES: readonly Role[] = ["member", "officer", "admin"];
 
@@ -24,6 +25,7 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "post_announcements",
     "pin_announcements",
     "delete_any_announcement",
+    "import_attendance",
   ],
 };
 
