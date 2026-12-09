@@ -88,8 +88,13 @@ export default function AuthForm({ mode, next, showJoinCode }: Props) {
 
       <div>
         <label htmlFor="email" className="font-semibold">
-          Email
+          {isSignup ? "Penn State email" : "Email"}
         </label>
+        {isSignup && (
+          <p id="email-hint" className="text-sm text-[color:var(--ink-muted)]">
+            Ends in @psu.edu. Use the same one you scan in with at events.
+          </p>
+        )}
         <input
           id="email"
           name="email"
@@ -98,7 +103,9 @@ export default function AuthForm({ mode, next, showJoinCode }: Props) {
           autoComplete="email"
           required
           aria-invalid={!!errors?.email}
-          aria-describedby={errors?.email ? "email-error" : undefined}
+          aria-describedby={
+            [isSignup ? "email-hint" : "", errors?.email ? "email-error" : ""].filter(Boolean).join(" ") || undefined
+          }
           className={field}
         />
         <div role="alert">
