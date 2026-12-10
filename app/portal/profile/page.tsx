@@ -50,7 +50,7 @@ export default async function ProfilePage({
 
       <section
         aria-labelledby="nsbe-h"
-        className={`${card} mb-6 max-w-2xl p-6 ${missing ? "border-2 border-[color:var(--nsbe-red)] bg-[#fdf1f0]" : ""}`}
+        className={`${card} mb-6 max-w-2xl p-6 ${missing ? "border-2 border-[color:var(--nsbe-red)]" : ""}`}
       >
         <h2 id="nsbe-h" className={`flex items-center gap-2 text-lg font-bold ${missing ? red : ""}`}>
           {missing && (
