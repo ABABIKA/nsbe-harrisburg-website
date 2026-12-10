@@ -5,7 +5,7 @@ import { getStore } from "../../../../lib/db";
 import { roleLabel } from "../../../../lib/portal/format";
 import { saveRole, saveTitle, saveTokens } from "./actions";
 
-export const metadata = { title: "Manage Members | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Manage Members | NSBE at Penn State Harrisburg" };
 
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
   tokens_saved: { ok: true, text: "Torch Tokens saved." },
@@ -42,13 +42,17 @@ export default async function ManageMembersPage({
         <p
           role="status"
           className={`mb-6 rounded-[6px] border-l-4 bg-white px-4 py-3 font-bold ${
-            notice.ok ? "border-[color:var(--nsbe-green)]" : "border-[color:var(--nsbe-red)] text-[#7d2118]"
+            notice.ok ? "border-[color:var(--psu-blue)]" : "border-[color:var(--nsbe-red)] text-[#7d2118]"
           }`}
         >
           {notice.ok ? "" : "Error: "}
           {notice.text}
         </p>
       )}
+
+      <p className="mb-6">
+        <a href="/portal/admin/import" className={darkButton}>Import check-ins from an event</a>
+      </p>
 
       <form method="get" role="search" className="mb-6 flex max-w-xl flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1">
@@ -70,6 +74,9 @@ export default async function ManageMembersPage({
               <div>
                 <h2 className="text-lg font-bold">{m.name}</h2>
                 <p className="text-sm text-[color:var(--ink-muted)]">{m.email}</p>
+                <p className={`text-sm font-bold ${m.nsbeId ? "" : "text-[#a3241a]"}`}>
+                  {m.nsbeId ? `NSBE ID ${m.nsbeId}` : "No NSBE ID on file"}
+                </p>
               </div>
               <p className="text-sm font-bold">
                 {roleLabel(m.role, m.title)}, {m.tokens} {m.tokens === 1 ? "token" : "tokens"}

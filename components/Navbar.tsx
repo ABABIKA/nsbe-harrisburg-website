@@ -2,12 +2,26 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import { useState } from "react";
+const LINKS = [
+  { href: "/about", label: "About Our Chapter" },
+  { href: "/events", label: "Events" },
+  { href: "/eboard", label: "Officer Board" },
+  { href: "/resources", label: "Get Involved" },
+];
 
+// Every page link is always visible: no menu button to open first.
 export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
+  const pathname = usePathname();
 
-  return <header className="site-header"><Link className="brand" href="/" aria-label="NSBE Harrisburg home"><Image className="brand-mark" src="/images/nsbe-pennstatehbg-logo.jpeg" alt="" width={400} height={400} priority /><span><b>Penn State Harrisburg</b><strong>Student Chapter</strong></span></Link><div className="header-actions"><a className="login-link" href="/login">Member Login</a><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation">{menuOpen ? "Close" : "Menu"}</button></div><nav id="main-navigation" className={`site-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation"><Link href="/about" onClick={closeMenu}>About Our Chapter</Link><Link href="/events" onClick={closeMenu}>Events</Link><Link href="/eboard" onClick={closeMenu}>Officer Board</Link><Link href="/resources" onClick={closeMenu}>Learn More</Link><Link href="/login" onClick={closeMenu}>Member Login</Link></nav></header>;
+  return <><header className="site-header">
+    <Link className="brand" href="/" aria-label="NSBE at Penn State Harrisburg home"><Image className="brand-mark" src="/images/nsbe-pennstatehbg-logo-256.png" alt="" width={256} height={256} preload /><span><b>NSBE at</b><strong>Penn State Harrisburg</strong></span></Link>
+    <nav className="site-nav" aria-label="Main navigation">
+      {LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link>)}
+    </nav>
+    <div className="header-actions"><a className="login-link" href="/login">Member Login</a></div>
+  </header>
+    <div className="flame" aria-hidden="true"><span /><span /><span /></div>
+  </>;
 }

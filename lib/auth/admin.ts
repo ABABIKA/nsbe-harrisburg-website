@@ -16,6 +16,7 @@ function publicUser(r: User & { passwordHash?: string }): User {
     role: r.role,
     title: r.title,
     tokens: r.tokens,
+    nsbeId: r.nsbeId,
   };
 }
 

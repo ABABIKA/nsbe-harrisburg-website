@@ -16,7 +16,7 @@ type Props = {
 };
 
 const field =
-  "mt-1.5 block w-full rounded-[6px] border border-[color:var(--nsbe-black)] bg-white px-3.5 py-3 text-base text-[color:var(--nsbe-black)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--nsbe-focus)] aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#9a2b1f]";
+  "mt-1.5 block w-full rounded-[6px] border border-[color:var(--ink-muted)] bg-white px-3.5 py-3 text-base text-[color:var(--ink)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)] aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#9a2b1f]";
 
 function Errors({ id, items }: { id: string; items?: string[] }) {
   if (!items?.length) return null;
@@ -88,8 +88,13 @@ export default function AuthForm({ mode, next, showJoinCode }: Props) {
 
       <div>
         <label htmlFor="email" className="font-semibold">
-          Email
+          {isSignup ? "Penn State email" : "Email"}
         </label>
+        {isSignup && (
+          <p id="email-hint" className="text-sm text-[color:var(--ink-muted)]">
+            Ends in @psu.edu. Use the same one you scan in with at events.
+          </p>
+        )}
         <input
           id="email"
           name="email"
@@ -98,7 +103,9 @@ export default function AuthForm({ mode, next, showJoinCode }: Props) {
           autoComplete="email"
           required
           aria-invalid={!!errors?.email}
-          aria-describedby={errors?.email ? "email-error" : undefined}
+          aria-describedby={
+            [isSignup ? "email-hint" : "", errors?.email ? "email-error" : ""].filter(Boolean).join(" ") || undefined
+          }
           className={field}
         />
         <div role="alert">
@@ -138,7 +145,7 @@ export default function AuthForm({ mode, next, showJoinCode }: Props) {
             type="checkbox"
             checked={show}
             onChange={(e) => setShow(e.target.checked)}
-            className="h-4 w-4 accent-black focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--nsbe-focus)]"
+            className="h-4 w-4 accent-[color:var(--psu-navy)] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-light)]"
           />
           Show password
         </label>
@@ -169,7 +176,7 @@ export default function AuthForm({ mode, next, showJoinCode }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="flex w-full items-center justify-between rounded-[10px] bg-[color:var(--nsbe-red)] px-5 py-4 text-[1.2rem]! font-bold! text-white hover:brightness-90 focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--nsbe-focus)] focus-visible:ring-offset-2 disabled:opacity-60"
+        className="flex w-full items-center justify-between rounded-[10px] bg-[color:var(--psu-navy)] px-5 py-4 text-[1.2rem]! font-bold! text-white hover:brightness-90 focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)] focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {pending ? "Please wait…" : isSignup ? "Create account" : "Sign in"}
         <ArrowIcon className="h-5 w-5" />

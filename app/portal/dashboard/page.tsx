@@ -2,7 +2,7 @@ import Link from "next/link";
 import ExternalLink from "../../../components/portal/ExternalLink";
 import PageHeader from "../../../components/portal/PageHeader";
 import SampleNote from "../../../components/portal/SampleNote";
-import { borderColor, card, displayFont, outlineButton, redLink } from "../../../components/portal/styles";
+import { card, dateRule, displayFont, outlineButton, textLink } from "../../../components/portal/styles";
 import { verifySession } from "../../../lib/auth/dal";
 import { getStore } from "../../../lib/db";
 import {
@@ -11,9 +11,9 @@ import {
   NEXT_MEETING,
   portalContent,
 } from "../../../lib/portal/content";
-import { dateParts, firstName, formatDate, formatTimestamp, roleLabel } from "../../../lib/portal/format";
+import { dateParts, firstName, formatDate, formatTimestamp, roleLabel, tokensToGoal } from "../../../lib/portal/format";
 
-export const metadata = { title: "Dashboard | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Dashboard | NSBE at Penn State Harrisburg" };
 
 export default async function DashboardPage() {
   const user = await verifySession();
@@ -30,7 +30,7 @@ export default async function DashboardPage() {
       {user.tokens === 0 && (
         <p
           role="status"
-          className="mb-6 rounded-[6px] border-l-4 border-[color:var(--nsbe-yellow)] bg-white px-4 py-3"
+          className="mb-6 rounded-[6px] border-l-4 border-[color:var(--psu-blue)] bg-white px-4 py-3"
         >
           <strong>Your account starts with 0 Torch Tokens.</strong> After you attend an event, let the
           vice president know so your tokens can be added.
@@ -42,11 +42,11 @@ export default async function DashboardPage() {
           <h2 id="membership-h" className="text-xs font-bold uppercase tracking-widest text-[color:var(--ink-muted)]">
             Membership status
           </h2>
-          <p className="mt-3 text-3xl font-extrabold text-[#1f5a1e]">{roleLabel(user.role, user.title)}</p>
+          <p className="mt-3 text-3xl font-extrabold text-[color:var(--psu-navy)]">{roleLabel(user.role, user.title)}</p>
           <p className="mt-2 text-sm text-[color:var(--ink-muted)]">
             National dues are tracked through your NSBE national account.
           </p>
-          <Link href="/portal/profile" className={`${redLink} mt-4 inline-block text-sm`}>
+          <Link href="/portal/profile" className={`${textLink} mt-4 inline-block text-sm`}>
             View profile
           </Link>
         </section>
@@ -59,11 +59,17 @@ export default async function DashboardPage() {
             {user.tokens} <span className="text-lg font-bold">tokens earned</span>
           </p>
           <p className="mt-2 text-sm text-[color:var(--ink-muted)]">Earned by attending events.</p>
-          <p className="mt-3 inline-block rounded-full bg-[color-mix(in_srgb,var(--nsbe-yellow)_45%,white)] px-3 py-1 text-xs font-bold">
-            Conferences: {CONFERENCE_TOKEN_GOAL} tokens to qualify
+          <div aria-hidden="true" className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#e3eefa]">
+            <div
+              className="h-full rounded-full bg-[color:var(--torch-gold)]"
+              style={{ width: `${Math.min(100, (user.tokens / CONFERENCE_TOKEN_GOAL) * 100)}%` }}
+            />
+          </div>
+          <p className="mt-2 text-sm font-bold text-[color:var(--psu-navy)]">
+            {tokensToGoal(user.tokens, CONFERENCE_TOKEN_GOAL)}
           </p>
           <div>
-            <Link href="/portal/torch-tokens" className={`${redLink} mt-4 inline-block text-sm`}>
+            <Link href="/portal/torch-tokens" className={`${textLink} mt-4 inline-block text-sm`}>
               How tokens work
             </Link>
           </div>
@@ -71,9 +77,9 @@ export default async function DashboardPage() {
 
         <section
           aria-labelledby="meeting-h"
-          className="rounded-[6px] bg-[color:var(--nsbe-black)] p-5 text-white"
+          className="rounded-[6px] bg-[color:var(--psu-blue)] p-5 text-white"
         >
-          <h2 id="meeting-h" className="text-xs font-bold uppercase tracking-widest text-[color:var(--nsbe-yellow)]">
+          <h2 id="meeting-h" className="text-xs font-bold uppercase tracking-widest text-[color:var(--psu-pugh)]">
             Next chapter meeting
           </h2>
           <p className="mt-3 text-3xl font-extrabold">{NEXT_MEETING.title}</p>
@@ -82,10 +88,10 @@ export default async function DashboardPage() {
             <br />
             {NEXT_MEETING.where}
           </p>
-          <p className="mt-2 text-sm font-bold text-[color:var(--nsbe-yellow)]">Attending earns Torch Tokens</p>
+          <p className="mt-2 text-sm font-bold text-white">Attending earns Torch Tokens</p>
           <Link
             href="/portal/events"
-            className="mt-4 inline-block rounded-[8px] border border-white/60 px-4 py-2 text-sm! font-bold! text-white! underline-offset-2 hover:bg-white/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--nsbe-focus)]"
+            className="mt-4 inline-block rounded-[8px] border border-white/60 px-4 py-2 text-sm! font-bold! text-white! underline-offset-2 hover:bg-white/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-dark)]"
           >
             View meeting details
           </Link>
@@ -96,15 +102,15 @@ export default async function DashboardPage() {
         <section aria-labelledby="events-h" className={`${card} p-5`}>
           <div className="flex items-baseline justify-between gap-3">
             <h2 id="events-h" className="text-xl font-bold">Upcoming Events</h2>
-            <Link href="/portal/events" className={`${redLink} text-sm`}>View calendar</Link>
+            <Link href="/portal/events" className={`${textLink} text-sm`}>View calendar</Link>
           </div>
-          <ul className="mt-4 divide-y divide-[color:var(--border-light)]/60">
-            {events.map((e, i) => {
+          <ul className="mt-4 divide-y divide-[color:var(--line)]">
+            {events.map((e) => {
               const d = dateParts(e.date);
               return (
                 <li key={e.id} className="flex flex-wrap items-center gap-4 py-3">
                   <div
-                    className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center border-2 ${borderColor[i % 3]} text-center leading-none`}
+                    className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center border border-[color:var(--line)] ${dateRule} bg-[color:var(--paper)] text-center leading-none text-[color:var(--psu-navy)]`}
                   >
                     <span className={`${displayFont} text-xl`}>{d.day}</span>
                     <span className="text-[10px] font-bold">{d.month}</span>
@@ -127,7 +133,7 @@ export default async function DashboardPage() {
         <section aria-labelledby="ann-h" className={`${card} p-5`}>
           <div className="flex items-baseline justify-between gap-3">
             <h2 id="ann-h" className="text-xl font-bold">Announcements</h2>
-            <Link href="/portal/announcements" className={`${redLink} text-sm`}>See all</Link>
+            <Link href="/portal/announcements" className={`${textLink} text-sm`}>See all</Link>
           </div>
           {announcements.length === 0 ? (
             <p className="mt-4 text-[color:var(--ink-muted)]">No announcements yet. Check back soon.</p>
@@ -137,7 +143,7 @@ export default async function DashboardPage() {
                 <li key={a.id}>
                   <p className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--ink-muted)]">
                     {a.pinned && (
-                      <span className="rounded-[3px] bg-[color-mix(in_srgb,var(--nsbe-red)_18%,white)] px-1.5 py-0.5 font-bold text-[#7d2118]">
+                      <span className="rounded-[3px] bg-[#e3eefa] px-1.5 py-0.5 font-bold text-[color:var(--psu-blue)]">
                         PINNED
                       </span>
                     )}

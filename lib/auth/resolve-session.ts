@@ -27,5 +27,6 @@ export async function resolveSession(
     role: record.role,
     title: record.title,
     tokens: record.tokens,
+    nsbeId: record.nsbeId,
   };
 }
