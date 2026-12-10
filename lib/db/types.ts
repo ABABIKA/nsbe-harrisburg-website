@@ -96,7 +96,7 @@ export interface Store {
   findUserById(id: number): Promise<UserRecord | null>;
   updateUser(id: number, patch: UserPatch): Promise<UserRecord | null>;
   // Throws NsbeIdTakenError if another member already has this ID.
-  setNsbeId(userId: number, nsbeId: string): Promise<void>;
+  setNsbeId(userId: number, nsbeId: string | null): Promise<void>;
   countUsersWithRole(role: Role): Promise<number>;
   // Everyone, A to Z by name, without password hashes. `search` matches name or email.
   listUsers(search?: string): Promise<User[]>;

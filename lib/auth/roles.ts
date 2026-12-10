@@ -8,7 +8,8 @@ export type Permission =
   | "post_announcements"
   | "pin_announcements"
   | "delete_any_announcement"
-  | "import_attendance";
+  | "import_attendance"
+  | "edit_nsbe_id";
 
 const ROLES: readonly Role[] = ["member", "officer", "admin"];
 
@@ -16,7 +17,7 @@ const ROLES: readonly Role[] = ["member", "officer", "admin"];
 // add it to the officer list here and nowhere else.
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
   member: [],
-  officer: ["view_eboard", "post_announcements"],
+  officer: ["view_eboard", "post_announcements", "edit_nsbe_id"],
   admin: [
     "edit_tokens",
     "edit_roles",
@@ -26,6 +27,7 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "pin_announcements",
     "delete_any_announcement",
     "import_attendance",
+    "edit_nsbe_id",
   ],
 };
 

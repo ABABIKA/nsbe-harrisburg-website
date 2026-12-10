@@ -7,30 +7,32 @@ import { SqliteStore } from "../db/sqlite";
 import { saveNsbeId } from "./nsbe-id";
 
 let store: SqliteStore;
-const make = (email: string) =>
-  store.createUser({ name: email, email, passwordHash: "h", role: "member", title: null });
+const make = (email: string, role: "member" | "officer" | "admin" = "member") =>
+  store.createUser({ name: email, email, passwordHash: "h", role, title: null });
+let officer: Awaited<ReturnType<typeof make>>;
 
-beforeEach(() => {
+beforeEach(async () => {
   store = new SqliteStore(":memory:");
+  officer = await make("torch@psu.edu", "officer");
 });
 
 describe("NSBE ID", () => {
   it("is empty for a new member", async () => {
     const u = await make("a@psu.edu");
     expect(u.nsbeId).toBeNull();
-    expect((await store.listUsers())[0].nsbeId).toBeNull();
+    expect((await store.listUsers()).every((m) => m.nsbeId === null)).toBe(true);
   });
 
   it("saves the ID trimmed and in capitals", async () => {
     const u = await make("a@psu.edu");
-    expect(await saveNsbeId(store, u.id, "  ab12345 ")).toEqual({ ok: true });
+    expect(await saveNsbeId(store, officer, u.id, "  ab12345 ")).toEqual({ ok: true });
     expect((await store.findUserById(u.id))?.nsbeId).toBe("AB12345");
   });
 
-  it("rejects empty, too short, too long, and odd characters", async () => {
+  it("rejects too short, too long, and odd characters", async () => {
     const u = await make("a@psu.edu");
-    for (const bad of ["", "   ", "123", "1".repeat(21), "12345!", "12 345"]) {
-      expect(await saveNsbeId(store, u.id, bad)).toEqual({ ok: false, error: "invalid" });
+    for (const bad of ["123", "1".repeat(21), "12345!", "12 345"]) {
+      expect(await saveNsbeId(store, officer, u.id, bad)).toEqual({ ok: false, error: "invalid" });
     }
     expect((await store.findUserById(u.id))?.nsbeId).toBeNull();
   });
@@ -38,17 +40,48 @@ describe("NSBE ID", () => {
   it("rejects an ID another member already saved", async () => {
     const a = await make("a@psu.edu");
     const b = await make("b@psu.edu");
-    await saveNsbeId(store, a.id, "1234567");
-    expect(await saveNsbeId(store, b.id, "1234567")).toEqual({ ok: false, error: "taken" });
+    await saveNsbeId(store, officer, a.id, "1234567");
+    expect(await saveNsbeId(store, officer, b.id, "1234567")).toEqual({ ok: false, error: "taken" });
     expect((await store.findUserById(b.id))?.nsbeId).toBeNull();
   });
 
-  it("lets a member save their own ID again or change it", async () => {
+  it("lets an officer save the same ID again or change it", async () => {
     const a = await make("a@psu.edu");
-    await saveNsbeId(store, a.id, "1234567");
-    expect(await saveNsbeId(store, a.id, "1234567")).toEqual({ ok: true });
-    expect(await saveNsbeId(store, a.id, "7654321")).toEqual({ ok: true });
+    await saveNsbeId(store, officer, a.id, "1234567");
+    expect(await saveNsbeId(store, officer, a.id, "1234567")).toEqual({ ok: true });
+    expect(await saveNsbeId(store, officer, a.id, "7654321")).toEqual({ ok: true });
     expect((await store.findUserById(a.id))?.nsbeId).toBe("7654321");
+  });
+});
+
+describe("who can set it", () => {
+  it("refuses a member, even for their own profile", async () => {
+    const m = await make("m@psu.edu");
+    expect(await saveNsbeId(store, m, m.id, "1234567")).toEqual({ ok: false, error: "forbidden" });
+    expect((await store.findUserById(m.id))?.nsbeId).toBeNull();
+  });
+
+  it("lets an admin set it", async () => {
+    const admin = await make("pres@psu.edu", "admin");
+    const m = await make("m@psu.edu");
+    expect(await saveNsbeId(store, admin, m.id, "1234567")).toEqual({ ok: true });
+  });
+
+  it("uses the role in the database, so a demoted officer is refused", async () => {
+    const m = await make("m@psu.edu");
+    await store.updateUser(officer.id, { role: "member" });
+    expect(await saveNsbeId(store, officer, m.id, "1234567")).toEqual({ ok: false, error: "forbidden" });
+  });
+
+  it("clears the ID when the box is left empty", async () => {
+    const m = await make("m@psu.edu");
+    await saveNsbeId(store, officer, m.id, "1234567");
+    expect(await saveNsbeId(store, officer, m.id, "  ")).toEqual({ ok: true });
+    expect((await store.findUserById(m.id))?.nsbeId).toBeNull();
+  });
+
+  it("reports a member that does not exist", async () => {
+    expect(await saveNsbeId(store, officer, 9999, "1234567")).toEqual({ ok: false, error: "not_found" });
   });
 });
 
@@ -66,8 +99,9 @@ describe("existing databases", () => {
       INSERT INTO users (name, email, password_hash, role) VALUES ('Old', 'old@psu.edu', 'h', 'member');`);
     old.close();
     const s = new SqliteStore(file);
+    const admin = await s.createUser({ name: "A", email: "a@psu.edu", passwordHash: "h", role: "admin", title: null });
     const u = await s.findUserByEmail("old@psu.edu");
     expect(u?.nsbeId).toBeNull();
-    expect(await saveNsbeId(s, u!.id, "1234567")).toEqual({ ok: true });
+    expect(await saveNsbeId(s, admin, u!.id, "1234567")).toEqual({ ok: true });
   });
 });

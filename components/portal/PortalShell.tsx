@@ -50,6 +50,9 @@ export default function PortalShell({ user, children }: { user: User; children: 
   if (can(user.role, "view_eboard")) {
     items.push({ href: "/portal/eboard", label: "E-Board Meetings", group: "Officers" });
   }
+  if (can(user.role, "edit_nsbe_id")) {
+    items.push({ href: "/portal/officer/nsbe-ids", label: "NSBE IDs" });
+  }
   if (can(user.role, "edit_tokens")) {
     items.push({
       href: "/portal/admin/members",
