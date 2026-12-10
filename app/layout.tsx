@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NSBE Harrisburg | Penn State Harrisburg",
+  title: "NSBE @ Penn State Harrisburg",
   description: "The National Society of Black Engineers chapter at Penn State Harrisburg.",
 };
 

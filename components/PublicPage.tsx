@@ -6,7 +6,7 @@ export function PublicPage({ children }: { children: React.ReactNode }) {
     <div className="site-shell public-shell">
       <Navbar />
       <main><Link className="public-back" href="/#top">← Back to homepage</Link>{children}</main>
-      <footer className="footer"><p>© 2025 NSBE Penn State Harrisburg</p></footer>
+      <footer className="footer"><p>© {new Date().getFullYear()} NSBE Penn State Harrisburg</p></footer>
     </div>
   );
 }
