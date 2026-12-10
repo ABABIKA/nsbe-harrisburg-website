@@ -7,10 +7,18 @@ export interface User {
   role: Role;
   title: string | null;
   tokens: number;
+  // Member's national NSBE ID; null until they add it on their profile.
+  nsbeId: string | null;
 }
 
 export interface UserRecord extends User {
   passwordHash: string;
+}
+
+export class NsbeIdTakenError extends Error {
+  constructor() {
+    super("nsbe_id_taken");
+  }
 }
 
 export class EmailTakenError extends Error {
@@ -87,6 +95,8 @@ export interface Store {
   findUserByEmail(email: string): Promise<UserRecord | null>;
   findUserById(id: number): Promise<UserRecord | null>;
   updateUser(id: number, patch: UserPatch): Promise<UserRecord | null>;
+  // Throws NsbeIdTakenError if another member already has this ID.
+  setNsbeId(userId: number, nsbeId: string): Promise<void>;
   countUsersWithRole(role: Role): Promise<number>;
   // Everyone, A to Z by name, without password hashes. `search` matches name or email.
   listUsers(search?: string): Promise<User[]>;

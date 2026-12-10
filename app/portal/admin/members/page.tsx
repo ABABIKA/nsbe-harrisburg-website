@@ -74,6 +74,9 @@ export default async function ManageMembersPage({
               <div>
                 <h2 className="text-lg font-bold">{m.name}</h2>
                 <p className="text-sm text-[color:var(--ink-muted)]">{m.email}</p>
+                <p className={`text-sm font-bold ${m.nsbeId ? "" : "text-[#a3241a]"}`}>
+                  {m.nsbeId ? `NSBE ID ${m.nsbeId}` : "No NSBE ID on file"}
+                </p>
               </div>
               <p className="text-sm font-bold">
                 {roleLabel(m.role, m.title)}, {m.tokens} {m.tokens === 1 ? "token" : "tokens"}

@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { Role } from "../auth/roles";
 import {
   EmailTakenError,
+  NsbeIdTakenError,
   type AnnouncementRecord,
   type AttendedEvent,
   type ImportSummary,
@@ -23,6 +24,7 @@ interface Row {
   role: Role;
   title: string | null;
   tokens: number;
+  nsbe_id: string | null;
   password_hash: string;
 }
 
@@ -36,6 +38,7 @@ function toRecord(row: Row): UserRecord {
     role: row.role,
     title: row.title,
     tokens: row.tokens,
+    nsbeId: row.nsbe_id ?? null,
     passwordHash: row.password_hash,
   };
 }
@@ -158,6 +161,21 @@ export class SqliteStore implements Store {
         UNIQUE (event_key, event_date, email)
       );
     `);
+    // Databases made before NSBE IDs existed get the column added.
+    const cols = this.db.prepare("PRAGMA table_info(users)").all() as unknown as { name: string }[];
+    if (!cols.some((c) => c.name === "nsbe_id")) {
+      this.db.exec("ALTER TABLE users ADD COLUMN nsbe_id TEXT");
+    }
+    this.db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_nsbe_id ON users(nsbe_id)");
+  }
+
+  async setNsbeId(userId: number, nsbeId: string): Promise<void> {
+    try {
+      this.db.prepare("UPDATE users SET nsbe_id = ? WHERE id = ?").run(nsbeId, userId);
+    } catch (err) {
+      if (err instanceof Error && /UNIQUE/i.test(err.message)) throw new NsbeIdTakenError();
+      throw err;
+    }
   }
 
   async createUser(input: NewUser): Promise<UserRecord> {
