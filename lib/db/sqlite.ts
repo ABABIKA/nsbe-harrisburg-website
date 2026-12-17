@@ -169,6 +169,10 @@ export class SqliteStore implements Store {
     this.db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_nsbe_id ON users(nsbe_id)");
   }
 
+  close(): void {
+    this.db.close();
+  }
+
   async setNsbeId(userId: number, nsbeId: string | null): Promise<void> {
     try {
       this.db.prepare("UPDATE users SET nsbe_id = ? WHERE id = ?").run(nsbeId, userId);

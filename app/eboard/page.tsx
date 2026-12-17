@@ -4,7 +4,7 @@ import { PublicPage } from "@/components/PublicPage";
 
 export const metadata = {
   title: "Officer Board | NSBE at Penn State Harrisburg",
-  description: "Meet the 2026 to 2027 executive board of NSBE at Penn State Harrisburg.",
+  description: "Meet the 2026–2027 executive board of NSBE at Penn State Harrisburg.",
 };
 
 interface Officer {
@@ -18,7 +18,7 @@ interface Officer {
   description: string;
 }
 
-// 2026 to 2027 executive board. To add someone, put an 800 x 1000 photo in
+// 2026–2027 executive board. To add someone, put an 800 x 1000 photo in
 // public/images/eboard and fill in their entry below.
 const officers: Officer[] = [
   { title: "President", initials: "VF", name: "Victor Fabuluje", study: "Senior, Computer and Data Science", photo: "victor-fabuluje.jpg", linkedin: "https://www.linkedin.com/in/victorfabuluje/",
@@ -43,11 +43,17 @@ const officers: Officer[] = [
 
 export default function EboardPage() {
   return <PublicPage><article className="public-page officer-board">
-    <header className="public-page__hero officer-board__hero"><p className="section-kicker"><span>04</span> Officer Board</p><h1>Meet the student<br /><em>leaders.</em></h1><p className="public-page__intro">Our officer board organizes chapter programming, supports members, and advances the NSBE mission at Penn State Harrisburg.</p></header>
-    <section className="public-section public-section--cream">
-      <div className="officer-heading"><div><p className="public-eyebrow">2026 to 2027</p><h2>Chapter<br />leadership.</h2><p>The executive board for the 2026 to 2027 school year. No personal contact information is displayed.</p></div>
-      <figure className="officer-team"><Image src="/images/gallery/01-executive-board-2026.jpg" alt="The 2026 to 2027 executive board posed together on a stone staircase at night, wearing black NSBE quarter-zips" width={1179} height={1571} sizes="(max-width: 900px) 100vw, 36rem" /></figure></div>
-      <div className="officer-grid">{officers.map((o, i) => <article className="officer-card" key={`${o.title}-${i}`}>
+    <header className="officer-board__hero">
+      <div className="officer-board__copy"><p className="section-kicker officer-board__kicker"><span className="officer-board__label">Officer board</span><span className="officer-board__year">· 2026–2027</span></p><h1>Meet the student<br /><em>leaders.</em></h1><p className="public-page__intro">Our officer board organizes chapter programming, supports members, and advances the NSBE mission at Penn State Harrisburg.</p></div>
+      <figure className="officer-team"><Image src="/images/gallery/01-executive-board-2026.jpg" alt="The 2026–2027 executive board posed together on a stone staircase at night, wearing black NSBE quarter-zips" width={1179} height={1571} sizes="(max-width: 64rem) 100vw, 40vw" /></figure>
+    </header>
+    <section className="public-section public-section--cream officer-directory" aria-labelledby="officer-profiles-title">
+      <div className="officer-directory__overlap">
+        <header className="officer-heading"><h2 id="officer-profiles-title">Chapter<br />leadership.</h2></header>
+        <div className="officer-directory__note"><h3>United by purpose.</h3><p>Excellence. Ownership. Presence.</p></div>
+      </div>
+      <div className="officer-directory__profiles">
+        <div className="officer-grid">{officers.map((o, i) => <article className="officer-card" key={`${o.title}-${i}`}>
         {o.photo && o.name
           ? <Image className="officer-card__photo" src={`/images/eboard/${o.photo}`} alt={`${o.name}, ${o.title}`} width={800} height={1000} sizes="(max-width: 900px) 100vw, 33vw" />
           : <div className="officer-card__placeholder" aria-hidden="true"><span>{o.initials}</span></div>}
@@ -61,7 +67,8 @@ export default function EboardPage() {
             : !o.photo && <small>{o.name ? "Photo to come" : "Name and photo to come"}</small>}
         </div>
       </article>)}</div>
+      </div>
     </section>
-    <section className="officer-cta"><h2>Ready to get<br /><em>involved?</em></h2><Link className="button button-dark" href="https://psuharrisburg.campuslabs.com/engage/organization/national-society-of-black-engineers" target="_blank" rel="noreferrer">Join through Discover East <span aria-hidden="true">↗</span></Link></section>
+    <section className="officer-cta"><h2>Ready to get<br /><em>involved?</em></h2><div className="flex flex-wrap items-center gap-3"><Link className="button button-dark" href="https://psuharrisburg.campuslabs.com/engage/organization/national-society-of-black-engineers" target="_blank" rel="noreferrer">Join through Discover East <span aria-hidden="true">↗</span></Link><Link className="button button-outline" href="/events">Events <span aria-hidden="true">→</span></Link></div></section>
   </article></PublicPage>;
 }

@@ -176,7 +176,7 @@ export default function AuthForm({ mode, next, showJoinCode }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="flex w-full items-center justify-between rounded-[10px] bg-[color:var(--psu-navy)] px-5 py-4 text-[1.2rem]! font-bold! text-white hover:brightness-90 focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)] focus-visible:ring-offset-2 disabled:opacity-60"
+        className="flex w-full items-center justify-between rounded-[10px] bg-[color:var(--psu-navy)] px-5 py-4 text-[1.2rem]! font-bold! text-white transition-colors hover:bg-[color:var(--psu-blue)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)] focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {pending ? "Please wait…" : isSignup ? "Create account" : "Sign in"}
         <ArrowIcon className="h-5 w-5" />

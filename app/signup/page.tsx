@@ -19,7 +19,7 @@ export default async function SignupPage({
     <AuthShell
       eyebrow="Create an account"
       lines={["Find your", "place."]}
-      intro="Your account starts with 0 Torch Tokens. After you sign up, let the vice president know so your tokens can be added."
+      intro="Torch Tokens are credited when an admin imports an event check-in file. If your email was on a previous check-in, matching your account email automatically credits those tokens when you sign up. Contact an admin if an event is missing."
     >
       <AuthForm
         mode="signup"

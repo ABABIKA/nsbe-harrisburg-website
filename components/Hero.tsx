@@ -12,8 +12,8 @@ export function Hero() {
     <div className="hero__copy on-dark">
       <h1 className="hero__title" id="hero-title">National Society<br />of Black Engineers</h1>
       <span className="hero__rule" aria-hidden="true" />
-      <p className="hero__chapter">Penn State Harrisburg Chapter</p>
-      <p className="hero__lede">Excellence, ownership, presence.</p>
+      <p className="hero__chapter"><span>Penn State</span> Harrisburg Chapter</p>
+      <p className="hero__lede">A community for Black engineers to excel, lead, and make an impact.</p>
       <div className="hero__actions">
         <Button href={DISCOVER_EAST} target="_blank" rel="noreferrer">Join NSBE <span aria-hidden="true">&#8599;</span><span className="sr-only"> (opens in a new tab)</span></Button>
         <Button variant="outline" href="/events">View events</Button>

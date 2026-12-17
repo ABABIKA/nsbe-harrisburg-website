@@ -99,9 +99,13 @@ describe("existing databases", () => {
       INSERT INTO users (name, email, password_hash, role) VALUES ('Old', 'old@psu.edu', 'h', 'member');`);
     old.close();
     const s = new SqliteStore(file);
-    const admin = await s.createUser({ name: "A", email: "a@psu.edu", passwordHash: "h", role: "admin", title: null });
-    const u = await s.findUserByEmail("old@psu.edu");
-    expect(u?.nsbeId).toBeNull();
-    expect(await saveNsbeId(s, admin, u!.id, "1234567")).toEqual({ ok: true });
+    try {
+      const admin = await s.createUser({ name: "A", email: "a@psu.edu", passwordHash: "h", role: "admin", title: null });
+      const u = await s.findUserByEmail("old@psu.edu");
+      expect(u?.nsbeId).toBeNull();
+      expect(await saveNsbeId(s, admin, u!.id, "1234567")).toEqual({ ok: true });
+    } finally {
+      s.close();
+    }
   });
 });
