@@ -26,7 +26,7 @@ function toUser(record: UserRecord): User {
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
-function validEmail(email: string): boolean {
+export function validEmail(email: string): boolean {
   if (email.length > 254) return false;
   const parts = email.split("@");
   if (parts.length !== 2) return false;
@@ -37,7 +37,7 @@ function validEmail(email: string): boolean {
 export async function signUp(
   store: Store,
   input: { name: unknown; email: unknown; password: unknown; joinCode?: unknown },
-  opts: { requiredJoinCode?: string } = {},
+  opts: { requiredJoinCode?: string; requiredEmailDomain?: string } = {},
 ): Promise<{ ok: true; user: User } | { ok: false; errors: FieldErrors }> {
   const name = str(input.name).trim();
   const email = normalizeEmail(str(input.email));
@@ -49,6 +49,8 @@ export async function signUp(
   }
   if (!validEmail(email)) {
     errors.email = ["Enter a valid email address."];
+  } else if (opts.requiredEmailDomain && !email.endsWith("@" + opts.requiredEmailDomain)) {
+    errors.email = ["Use your Penn State email (ending in @psu.edu)."];
   }
   const pwProblems: string[] = [];
   if (password.length < MIN_PASSWORD_LENGTH) {
@@ -75,7 +77,9 @@ export async function signUp(
       role: "member",
       title: null,
     });
-    return { ok: true, user: toUser(record) };
+    // Check-ins saved before this person had an account count now.
+    const added = await store.creditSavedCheckins(record.id, email);
+    return { ok: true, user: toUser({ ...record, tokens: record.tokens + added }) };
   } catch (err) {
     if (err instanceof EmailTakenError) {
       return { ok: false, errors: { email: ["An account with this email already exists."] } };

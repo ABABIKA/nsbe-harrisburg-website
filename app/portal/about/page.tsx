@@ -8,7 +8,7 @@ import { verifySession } from "../../../lib/auth/dal";
 import { SOCIAL_LINKS } from "../../../lib/portal/content";
 import { listGalleryImages } from "../../../lib/portal/gallery";
 
-export const metadata = { title: "About NSBE | NSBE Penn State Harrisburg" };
+export const metadata = { title: "About NSBE | NSBE at Penn State Harrisburg" };
 
 export default async function AboutPage() {
   await verifySession();
@@ -19,11 +19,11 @@ export default async function AboutPage() {
       <PageHeader title="About NSBE" subtitle="The organization behind the chapter." />
       <section aria-labelledby="chapter-h" className={`${card} flex flex-wrap items-center gap-6 p-6`}>
         <Image
-          src="/images/nsbe-pennstatehbg-logo.jpeg"
-          alt="NSBE Penn State Harrisburg chapter logo"
+          src="/images/nsbe-pennstatehbg-logo-256.png"
+          alt="NSBE at Penn State Harrisburg chapter logo"
           width={120}
           height={120}
-          className="h-28 w-28 rounded-full"
+          className="h-28 w-28 rounded-full object-contain"
         />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold uppercase tracking-widest">Penn State Harrisburg student chapter</p>
@@ -51,7 +51,7 @@ export default async function AboutPage() {
               {s.url ? (
                 <ExternalLink href={s.url}>{s.name}</ExternalLink>
               ) : (
-                <span className="inline-flex rounded-[8px] border border-dashed border-[color:var(--border-light)] px-4 py-2.5 text-sm text-[color:var(--ink-muted)]">
+                <span className="inline-flex rounded-[8px] border border-dashed border-[color:var(--line)] px-4 py-2.5 text-sm text-[color:var(--ink-muted)]">
                   {s.name}: link coming soon
                 </span>
               )}

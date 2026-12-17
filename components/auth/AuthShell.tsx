@@ -7,49 +7,42 @@ import ArrowIcon from "./ArrowIcon";
 const display = Barlow_Condensed({ subsets: ["latin"], weight: ["800"] });
 const body = Inter({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
-// Page frame shared by sign-in and sign-up. Follows the prototype's
-// split-panel pattern: a black panel with a big stacked headline and the
-// concentric-ring motif, next to a cream panel holding the form.
+// Page frame shared by sign-in and sign-up: a Penn State navy panel with
+// the chapter name and a big stacked headline, next to a light panel
+// holding the form. The flame stripe across the top carries the NSBE colors.
 export default function AuthShell({
   eyebrow,
   lines,
-  accent,
   intro,
   children,
 }: {
   eyebrow: string;
   lines: [string, string];
-  accent: "red" | "green";
   intro: string;
   children: ReactNode;
 }) {
   return (
     <main
-      className={`${body.className} min-h-screen bg-[color:var(--nsbe-cream)] text-[color:var(--nsbe-black)] lg:grid lg:grid-cols-[1.1fr_1fr]`}
+      className={`${body.className} min-h-screen bg-[color:var(--paper)] text-[color:var(--ink)] lg:grid lg:grid-cols-[1.1fr_1fr]`}
     >
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-10 flex h-1.5 lg:h-2">
         <span className="flex-1 bg-[color:var(--nsbe-red)]" />
-        <span className="flex-1 bg-[color:var(--nsbe-yellow)]" />
+        <span className="flex-1 bg-[color:var(--torch-gold)]" />
         <span className="flex-1 bg-[color:var(--nsbe-green)]" />
-        <span className="flex-1 bg-[color:var(--nsbe-black)]" />
       </div>
-      <section className="relative overflow-hidden bg-[color:var(--nsbe-black)] px-6 py-10 text-white sm:px-12 lg:flex lg:flex-col lg:justify-center lg:px-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-72 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full border border-[color:var(--nsbe-green)]/80 shadow-[0_0_0_44px_#241d15,0_0_0_96px_#140e0c] lg:-right-52"
-        />
+      <section className="relative overflow-hidden bg-[color:var(--psu-navy)] px-6 py-10 text-white sm:px-12 lg:flex lg:flex-col lg:justify-center lg:px-16 lg:py-20">
         <div className="relative">
           <div className="flex items-center gap-4">
             <Image
-              src="/images/nsbe-pennstatehbg-logo.jpeg"
-              alt="NSBE Penn State Harrisburg chapter logo"
+              src="/images/nsbe-pennstatehbg-logo-256.png"
+              alt="NSBE at Penn State Harrisburg chapter logo"
               width={72}
               height={72}
-              priority
-              className="h-16 w-16 rounded-full sm:h-[72px] sm:w-[72px]"
+              preload
+              className="h-16 w-16 rounded-full object-contain sm:h-[72px] sm:w-[72px]"
             />
             <p className="text-sm font-bold tracking-wide text-white/90">
-              NSBE Penn State Harrisburg
+              NSBE at Penn State Harrisburg
             </p>
           </div>
           <h1
@@ -57,10 +50,12 @@ export default function AuthShell({
           >
             {lines[0]}
             <br />
-            <span className={accent === "red" ? "text-[color:var(--nsbe-red)]" : "text-[color:var(--nsbe-green)]"}>
-              {lines[1]}
-            </span>
+            <span className="text-[color:var(--psu-pugh)]">{lines[1]}</span>
           </h1>
+          <span aria-hidden="true" className="mt-6 block h-1 w-[72px] bg-[color:var(--torch-gold)]" />
+          <p className={`${display.className} mt-3 text-2xl tracking-wide text-[color:var(--torch-gold)]`}>
+            Penn State Harrisburg Chapter
+          </p>
           <p className="mt-6 max-w-sm text-lg leading-relaxed text-white/85">
             {intro}
           </p>
@@ -70,13 +65,13 @@ export default function AuthShell({
       <section className="flex items-center px-6 py-10 sm:px-12 lg:px-16 lg:py-20">
         <div className="mx-auto w-full max-w-md">
           <p className="text-xs font-bold uppercase tracking-widest">{eyebrow}</p>
-          <div className="mt-4 rounded-[4px] border border-[color:var(--border-light)] bg-white p-6 sm:p-8">
+          <div className="mt-4 rounded-[4px] border border-[color:var(--line)] bg-white p-6 sm:p-8">
             {children}
           </div>
           <p className="mt-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-[8px] border border-[color:var(--nsbe-black)] bg-white px-4 py-2.5 text-sm font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--nsbe-focus)]"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-[color:var(--psu-navy)] bg-white px-4 py-2.5 text-sm font-bold text-[color:var(--psu-navy)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--focus-light)]"
             >
               Back to the public website
               <ArrowIcon />

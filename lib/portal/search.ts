@@ -1,4 +1,4 @@
-import { portalContent, type PortalContent } from "./content";
+import { classifyEvents, portalContent, type PortalContent } from "./content";
 
 export interface SearchHit {
   id: string;
@@ -13,13 +13,14 @@ export interface SearchHit {
 export function searchContent(
   query: string,
   content: PortalContent = portalContent,
+  now = new Date(),
 ): SearchHit[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const has = (...parts: string[]) => parts.some((p) => p.toLowerCase().includes(q));
 
   const hits: SearchHit[] = [];
-  for (const e of content.events) {
+  for (const e of classifyEvents(content.events, now).upcoming) {
     if (has(e.title, e.summary, e.category, e.location)) {
       hits.push({ id: e.id, section: "Events", title: e.title, summary: e.summary, href: "/portal/events" });
     }

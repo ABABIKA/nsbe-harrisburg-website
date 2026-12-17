@@ -43,3 +43,9 @@ export function formatTimestamp(ms: number): string {
   const d = new Date(ms);
   return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 }
+
+/** Progress line for the Torch Tokens tile, e.g. "4 more to qualify for conferences". */
+export function tokensToGoal(tokens: number, goal: number): string {
+  const left = goal - tokens;
+  return left > 0 ? `${left} more to qualify for conferences` : "You qualify for conferences";
+}

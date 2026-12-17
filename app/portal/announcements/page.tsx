@@ -6,7 +6,7 @@ import { getStore } from "../../../lib/db";
 import { formatTimestamp, roleLabel } from "../../../lib/portal/format";
 import { deleteAction, pinAction, postAction } from "./actions";
 
-export const metadata = { title: "Announcements | NSBE Penn State Harrisburg" };
+export const metadata = { title: "Announcements | NSBE at Penn State Harrisburg" };
 
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
   posted: { ok: true, text: "Announcement posted." },
@@ -40,7 +40,7 @@ export default async function AnnouncementsPage({
         <p
           role="status"
           className={`mb-6 rounded-[6px] border-l-4 bg-white px-4 py-3 font-bold ${
-            notice.ok ? "border-[color:var(--nsbe-green)]" : "border-[color:var(--nsbe-red)] text-[#7d2118]"
+            notice.ok ? "border-[color:var(--psu-blue)]" : "border-[color:var(--nsbe-red)] text-[#7d2118]"
           }`}
         >
           {notice.ok ? "" : "Error: "}
@@ -63,7 +63,7 @@ export default async function AnnouncementsPage({
             </div>
             {canPin && (
               <label className="flex items-center gap-2 text-sm font-bold">
-                <input type="checkbox" name="pinned" className="h-4 w-4 accent-black" />
+                <input type="checkbox" name="pinned" className="h-4 w-4 accent-[color:var(--psu-navy)]" />
                 Pin to the top
               </label>
             )}
@@ -82,7 +82,7 @@ export default async function AnnouncementsPage({
             <li key={a.id} className={`${card} p-5`}>
               <p className="flex flex-wrap items-center gap-2 text-sm text-[color:var(--ink-muted)]">
                 {a.pinned && (
-                  <span className="rounded-[3px] bg-[color-mix(in_srgb,var(--nsbe-red)_18%,white)] px-1.5 py-0.5 text-xs font-bold text-[#7d2118]">
+                  <span className="rounded-[3px] bg-[#e3eefa] px-1.5 py-0.5 text-xs font-bold text-[color:var(--psu-blue)]">
                     PINNED
                   </span>
                 )}

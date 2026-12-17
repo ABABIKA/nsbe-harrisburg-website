@@ -31,7 +31,7 @@ export async function signupAction(
       password: formData.get("password"),
       joinCode: formData.get("joinCode"),
     },
-    { requiredJoinCode: process.env.JOIN_CODE?.trim() || undefined },
+    { requiredJoinCode: process.env.JOIN_CODE?.trim() || undefined, requiredEmailDomain: "psu.edu" },
   );
   if (!result.ok) {
     return {

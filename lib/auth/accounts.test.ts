@@ -138,3 +138,25 @@ describe("signIn", () => {
     expect(r).toEqual({ ok: false, message: "Incorrect email or password." });
   });
 });
+
+describe("signUp email domain and saved check-ins", () => {
+  it("requires the given email domain", async () => {
+    const opts = { requiredEmailDomain: "psu.edu" };
+    const bad = await signUp(store, { ...good, email: "jane@gmail.com" }, opts);
+    expect(!bad.ok && bad.errors.email?.[0]).toBe("Use your Penn State email (ending in @psu.edu).");
+    const lookalike = await signUp(store, { ...good, email: "jane@notpsu.edu" }, opts);
+    expect(lookalike.ok).toBe(false);
+    expect((await signUp(store, { ...good, email: "JANE@PSU.EDU" }, opts)).ok).toBe(true);
+    expect((await signUp(store, { ...good, email: "kofi@psu.edu" }, opts)).ok).toBe(true);
+  });
+
+  it("credits saved check-ins when the account is created", async () => {
+    const admin = await store.createUser({ name: "Admin", email: "admin@psu.edu", passwordHash: "h", role: "admin", title: null });
+    await store.applyImport({
+      eventName: "GBM", eventKey: "gbm", eventDate: "2026-12-10", tokensEach: 2,
+      importedBy: admin.id, createdAt: 1, rows: [{ email: "jane@psu.edu", name: "Jane", userId: null }],
+    });
+    const r = await signUp(store, { ...good, email: "jane@psu.edu" });
+    expect(r.ok && r.user.tokens).toBe(2);
+  });
+});

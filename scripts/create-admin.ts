@@ -1,10 +1,11 @@
 // One-time setup: create the first admin (president or vice president), or
 // promote an existing account to admin.
 //
-//   npx tsx --env-file-if-exists=.env scripts/create-admin.ts "<name>" "<email>" "<password>" "<title>"
+//   npx tsx scripts/create-admin.ts "<name>" "<email>" "<password>" "<title>"
 //
 // The password is never printed.
-import { pathToFileURL } from "node:url";
+import { loadEnvConfig } from "@next/env";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { normalizeEmail } from "../lib/auth/accounts";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, hashPassword } from "../lib/auth/password";
 import type { Store, UserRecord } from "../lib/db/types";
@@ -51,6 +52,11 @@ export async function createAdmin(
 }
 
 async function main() {
+  // Match Next.js development/production environment-file precedence even
+  // when this utility is launched outside the project working directory.
+  const projectDirectory = fileURLToPath(new URL("../", import.meta.url));
+  loadEnvConfig(projectDirectory, process.env.NODE_ENV !== "production");
+
   const args = process.argv.slice(2);
   const promote = args.includes("--promote");
   const [name, email, password, title] = args.filter((a) => a !== "--promote");

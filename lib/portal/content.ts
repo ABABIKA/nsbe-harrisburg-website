@@ -15,6 +15,23 @@ export interface EventItem {
   time: string;
   location: string;
   summary: string;
+  /** Demo entries only; never imply these are confirmed chapter events. */
+  isSample: boolean;
+}
+
+export function classifyEvents(events: EventItem[], now = new Date()) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const upcoming: EventItem[] = [];
+  const past: EventItem[] = [];
+  for (const event of events) {
+    const [year, month, day] = event.date.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    (date >= today ? upcoming : past).push(event);
+  }
+  const byDate = (a: EventItem, b: EventItem) => a.date.localeCompare(b.date);
+  upcoming.sort(byDate);
+  past.sort((a, b) => byDate(b, a));
+  return { upcoming, past };
 }
 
 export interface Opportunity {
@@ -38,12 +55,6 @@ export interface PortalContent {
   resources: Resource[];
 }
 
-export const NEXT_MEETING = {
-  title: "Weekly GBM",
-  when: "Wednesdays, Common Hour, 11:30 AM to 12:15 PM",
-  where: "Olmsted E243",
-};
-
 // Members need this many Torch Tokens to qualify for conferences.
 export const CONFERENCE_TOKEN_GOAL = 10;
 
@@ -57,6 +68,7 @@ export const portalContent: PortalContent = {
       time: "11:30 AM to 12:15 PM",
       location: "Olmsted E243",
       summary: "Connect with chapter members, hear organization updates, and learn about upcoming programs.",
+      isSample: true,
     },
     {
       id: "study-session",
@@ -66,6 +78,7 @@ export const portalContent: PortalContent = {
       time: "6:00 PM to 8:00 PM",
       location: "Olmsted Library",
       summary: "A focused peer study session for engineering courses, project work, and exam preparation.",
+      isSample: true,
     },
     {
       id: "volunteer",
@@ -75,6 +88,7 @@ export const portalContent: PortalContent = {
       time: "9:00 AM to 12:00 PM",
       location: "Harrisburg Community Center",
       summary: "Serve alongside fellow members and support a local community partner.",
+      isSample: true,
     },
     {
       id: "career-prep",
@@ -84,6 +98,27 @@ export const portalContent: PortalContent = {
       time: "5:30 PM to 7:00 PM",
       location: "Olmsted W107",
       summary: "Build stronger resumes, practice introductions, and prepare for engineering opportunities.",
+      isSample: true,
+    },
+    {
+      id: "sample-design-showcase",
+      title: "Engineering Design Showcase",
+      category: "Academic",
+      date: "2027-01-20",
+      time: "11:30 AM to 1:00 PM",
+      location: "Olmsted Building (sample location)",
+      summary: "Explore student-built prototypes and learn how engineering teams bring ideas into practice.",
+      isSample: true,
+    },
+    {
+      id: "sample-career-panel",
+      title: "Career Connections Panel",
+      category: "Professional development",
+      date: "2027-02-03",
+      time: "5:30 PM to 7:00 PM",
+      location: "Penn State Harrisburg (sample location)",
+      summary: "Hear practical career advice and connect with engineers across different fields.",
+      isSample: true,
     },
   ],
   opportunities: [

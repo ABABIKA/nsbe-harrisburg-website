@@ -7,7 +7,7 @@ import { getStore } from "../../../lib/db";
 import { EBOARD_MEETING } from "../../../lib/portal/content";
 import { roleLabel } from "../../../lib/portal/format";
 
-export const metadata = { title: "E-Board Meetings | NSBE Penn State Harrisburg" };
+export const metadata = { title: "E-Board Meetings | NSBE at Penn State Harrisburg" };
 
 // Officers and admins only. requireRole sends everyone else to the dashboard.
 export default async function EboardPage() {
@@ -25,8 +25,8 @@ export default async function EboardPage() {
       />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
-        <section aria-labelledby="mtg-h" className="rounded-[6px] bg-[color:var(--nsbe-black)] p-6 text-white">
-          <h2 id="mtg-h" className="text-xs font-bold uppercase tracking-widest text-[color:var(--nsbe-yellow)]">
+        <section aria-labelledby="mtg-h" className="rounded-[6px] bg-[color:var(--psu-navy)] p-6 text-white">
+          <h2 id="mtg-h" className="text-xs font-bold uppercase tracking-widest text-[color:var(--psu-pugh)]">
             Next e-board meeting
           </h2>
           <p className="mt-3 text-3xl font-extrabold">{EBOARD_MEETING.title}</p>
@@ -60,7 +60,7 @@ export default async function EboardPage() {
         ) : (
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {eboard.map((m) => (
-              <li key={m.id} className="rounded-[6px] border border-[color:var(--border-light)] p-4">
+              <li key={m.id} className="rounded-[6px] border border-[color:var(--line)] p-4">
                 <p className="font-bold">{m.name}</p>
                 <p className="text-sm text-[color:var(--ink-muted)]">{roleLabel(m.role, m.title)}</p>
                 <p className="mt-1 break-words text-sm">{m.email}</p>
